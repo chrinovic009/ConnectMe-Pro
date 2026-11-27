@@ -14,16 +14,16 @@
 
     <!-- Composition d'images -->
     <div class="hero-visual" aria-hidden="true">
-        <div class="hv a"><img src="{{ url_for('static', filename='site/assets/img/about.jpg') }}" alt=""></div>
-        <div class="hv b"><img src="{{ url_for('static', filename='site/assets/img/about-1.jpg') }}" alt=""></div>
-        <div class="hv c"><img src="{{ url_for('static', filename='site/assets/img/about.jpeg') }}" alt=""></div>
-        <div class="chip one"><span class="ic"><i class="bi bi-patch-check"></i></span><div>Qualité pro<small>Du concept à la livraison</small></div></div>
-        <div class="chip two"><span class="ic"><i class="bi bi-geo-alt"></i></span><div>Lubumbashi<small>RD Congo</small></div></div>
+        <div class="hv a"><img src="{{ url_for('static', filename='site/assets/img/profil/equipe.jpg') }}" alt=""></div>
+        <div class="hv b"><img src="{{ url_for('static', filename='site/assets/img/profil/hero.jpg') }}" alt=""></div>
+        <div class="hv c"><img src="{{ url_for('static', filename='site/assets/img/profil/imprimerie.jpg') }}" alt=""></div>
+        <div class="chip one"><span class="ic"><i class="bi bi-headset"></i></span><div>Assistance 24/7<small>Support technique</small></div></div>
+        <div class="chip two"><span class="ic"><i class="bi bi-geo-alt"></i></span><div>Lubumbashi<small>Kolwezi · Likasi</small></div></div>
     </div>
 
     <div class="container">
       <div class="hero-copy">
-        <span class="eyebrow" data-reveal><span class="dot"></span> ConnectMe Sarl · Lubumbashi, RDC</span>
+        <span class="eyebrow" data-reveal><span class="dot"></span> ConnectMe · Le monde numérique</span>
 
         <h1 class="display-xl" data-split>Connecter vos idées. <em>Bâtir</em> <em>ce</em> <em>qui</em> <em>dure.</em></h1>
 
@@ -40,7 +40,7 @@
 
         <div class="hero-ctas" data-reveal style="--d:600ms">
             <a href="{{ url_for('home_blueprint.services') }}" class="btn-cm magnetic">Nos expertises <span class="arr"><i class="bi bi-arrow-up-right"></i></span></a>
-            <a href="{{ url_for('home_blueprint.contact') }}" class="btn-ghost">Démarrer un projet <i class="bi bi-arrow-right"></i></a>
+            <a href="{{ url_for('home_blueprint.contact') }}#devis" class="btn-ghost">Demander un devis <i class="bi bi-arrow-right"></i></a>
         </div>
       </div>
     </div>
@@ -62,10 +62,10 @@
 <!-- ================= ENGAGEMENTS ================= -->
 <div class="container">
     <div class="trust">
-        <div class="t" data-reveal><i class="bi bi-lightning-charge"></i><div><b>Réactivité</b><span>Réponse rapide, délais tenus</span></div></div>
-        <div class="t" data-reveal style="--d:90ms"><i class="bi bi-award"></i><div><b>Qualité</b><span>Finitions professionnelles</span></div></div>
-        <div class="t" data-reveal style="--d:180ms"><i class="bi bi-shield-lock"></i><div><b>Fiabilité</b><span>Normes et sécurité</span></div></div>
-        <div class="t" data-reveal style="--d:270ms"><i class="bi bi-headset"></i><div><b>Proximité</b><span>Un suivi personnalisé</span></div></div>
+        <div class="t" data-reveal><i class="bi bi-headset"></i><div><b>24/7</b><span>Assistance technique</span></div></div>
+        <div class="t" data-reveal style="--d:90ms"><i class="bi bi-diagram-3"></i><div><b>5 à 200</b><span>Usagers par réseau installé</span></div></div>
+        <div class="t" data-reveal style="--d:180ms"><i class="bi bi-printer"></i><div><b>11</b><span>Prestations d’impression</span></div></div>
+        <div class="t" data-reveal style="--d:270ms"><i class="bi bi-geo-alt"></i><div><b>3 villes</b><span>Lubumbashi · Kolwezi · Likasi</span></div></div>
     </div>
 </div>
 
@@ -129,46 +129,98 @@
         <div class="section-head">
             <div>
                 <span class="eyebrow" data-reveal>Ce que nous réalisons</span>
-                <h2 class="display-lg" data-split>Du concept <em>à</em> <em>l'ouvrage.</em></h2>
+                <h2 class="display-lg" data-split>Tous les domaines <em>du</em> <em>numérique.</em></h2>
             </div>
         </div>
 
         <div class="expertise">
             <a href="{{ url_for('home_blueprint.services_details', service='maintenance') }}" class="exp-row" data-reveal>
                 <span class="n">01</span>
-                <h3>Sécurité & réseaux</h3>
-                <div class="mobile-img"><img src="{{ url_for('static', filename='site/assets/img/features-1.png') }}" alt="" loading="lazy"></div>
-                <div class="tags"><span>Vidéosurveillance HD</span><span>Alarmes</span><span>Contrôle d'accès</span></div>
+                <h3>Développement web</h3>
+                <div class="mobile-img"><img src="{{ url_for('static', filename='site/assets/img/profil/web.jpg') }}" alt="" loading="lazy"></div>
+                <div class="tags"><span>Sites vitrines</span><span>E-commerce</span><span>Plateformes</span></div>
                 <span class="arrow"><i class="bi bi-arrow-right"></i></span>
             </a>
             <a href="{{ url_for('home_blueprint.services_details', service='maintenance') }}" class="exp-row" data-reveal>
                 <span class="n">02</span>
-                <h3>Développement web</h3>
-                <div class="mobile-img"><img src="{{ url_for('static', filename='site/assets/img/dev-1.jpg') }}" alt="" loading="lazy"></div>
-                <div class="tags"><span>Fullstack</span><span>IA</span><span>Automatisation</span></div>
+                <h3>Réseaux & maintenance</h3>
+                <div class="mobile-img"><img src="{{ url_for('static', filename='site/assets/img/profil/maintenance.jpg') }}" alt="" loading="lazy"></div>
+                <div class="tags"><span>5 à 200 usagers</span><span>Wi-Fi & IP</span><span>Support 24/7</span></div>
                 <span class="arrow"><i class="bi bi-arrow-right"></i></span>
             </a>
-            <a href="{{ url_for('home_blueprint.services_details', service='financial') }}" class="exp-row" data-reveal>
+            <a href="{{ url_for('home_blueprint.services_details', service='maintenance') }}" class="exp-row" data-reveal>
                 <span class="n">03</span>
-                <h3>Ingénierie civile</h3>
-                <div class="mobile-img"><img src="{{ url_for('static', filename='site/assets/img/structure-2.jpg') }}" alt="" loading="lazy"></div>
-                <div class="tags"><span>Bâtiments</span><span>Hydraulique</span><span>Décoration</span></div>
+                <h3>Traceurs GPS</h3>
+                <div class="mobile-img"><img src="{{ url_for('static', filename='site/assets/img/profil/gps.jpg') }}" alt="" loading="lazy"></div>
+                <div class="tags"><span>Temps réel</span><span>Coupure moteur</span><span>Carburant</span></div>
+                <span class="arrow"><i class="bi bi-arrow-right"></i></span>
+            </a>
+            <a href="{{ url_for('home_blueprint.services_details', service='maintenance') }}" class="exp-row" data-reveal>
+                <span class="n">04</span>
+                <h3>Sécurité & visioconférence</h3>
+                <div class="mobile-img"><img src="{{ url_for('static', filename='site/assets/img/profil/visio.jpg') }}" alt="" loading="lazy"></div>
+                <div class="tags"><span>Caméras</span><span>Alarmes</span><span>Salles connectées</span></div>
                 <span class="arrow"><i class="bi bi-arrow-right"></i></span>
             </a>
             <a href="{{ url_for('home_blueprint.services_details', service='sale') }}" class="exp-row" data-reveal>
-                <span class="n">04</span>
-                <h3>Impression tout support</h3>
-                <div class="mobile-img"><img src="{{ url_for('static', filename='site/assets/img/features-4.jpg') }}" alt="" loading="lazy"></div>
-                <div class="tags"><span>Textile</span><span>Papier</span><span>Objets</span></div>
+                <span class="n">05</span>
+                <h3>Imprimerie & objets</h3>
+                <div class="mobile-img"><img src="{{ url_for('static', filename='site/assets/img/profil/imprimerie.jpg') }}" alt="" loading="lazy"></div>
+                <div class="tags"><span>Numérique</span><span>Offset</span><span>Objets personnalisés</span></div>
+                <span class="arrow"><i class="bi bi-arrow-right"></i></span>
+            </a>
+            <a href="{{ url_for('home_blueprint.services_details', service='sale') }}" class="exp-row" data-reveal>
+                <span class="n">06</span>
+                <h3>Broderie</h3>
+                <div class="mobile-img"><img src="{{ url_for('static', filename='site/assets/img/profil/broderie-machine.jpg') }}" alt="" loading="lazy"></div>
+                <div class="tags"><span>Uniformes</span><span>Logos</span><span>Production en série</span></div>
+                <span class="arrow"><i class="bi bi-arrow-right"></i></span>
+            </a>
+            <a href="{{ url_for('home_blueprint.services_details', service='provision') }}" class="exp-row" data-reveal>
+                <span class="n">07</span>
+                <h3>EPI & consommables</h3>
+                <div class="mobile-img"><img src="{{ url_for('static', filename='site/assets/img/profil/epi-agent.jpg') }}" alt="" loading="lazy"></div>
+                <div class="tags"><span>Mines</span><span>Usines</span><span>Bureaux</span></div>
+                <span class="arrow"><i class="bi bi-arrow-right"></i></span>
+            </a>
+            <a href="{{ url_for('home_blueprint.services_details', service='financial') }}" class="exp-row" data-reveal>
+                <span class="n">08</span>
+                <h3>Génie civil</h3>
+                <div class="mobile-img"><img src="{{ url_for('static', filename='site/assets/img/structure-2.jpg') }}" alt="" loading="lazy"></div>
+                <div class="tags"><span>Bâtiments</span><span>Hydraulique</span><span>Finitions</span></div>
                 <span class="arrow"><i class="bi bi-arrow-right"></i></span>
             </a>
         </div>
     </div>
     <div class="exp-float" aria-hidden="true">
-        <img src="{{ url_for('static', filename='site/assets/img/features-1.png')}}" alt="">
-        <img src="{{ url_for('static', filename='site/assets/img/dev-1.jpg')}}" alt="">
+        <img src="{{ url_for('static', filename='site/assets/img/profil/web.jpg')}}" alt="">
+        <img src="{{ url_for('static', filename='site/assets/img/profil/maintenance.jpg')}}" alt="">
+        <img src="{{ url_for('static', filename='site/assets/img/profil/gps.jpg')}}" alt="">
+        <img src="{{ url_for('static', filename='site/assets/img/profil/visio.jpg')}}" alt="">
+        <img src="{{ url_for('static', filename='site/assets/img/profil/imprimerie.jpg')}}" alt="">
+        <img src="{{ url_for('static', filename='site/assets/img/profil/broderie-machine.jpg')}}" alt="">
+        <img src="{{ url_for('static', filename='site/assets/img/profil/epi-agent.jpg')}}" alt="">
         <img src="{{ url_for('static', filename='site/assets/img/structure-2.jpg')}}" alt="">
-        <img src="{{ url_for('static', filename='site/assets/img/features-4.jpg')}}" alt="">
+    </div>
+</section>
+
+<!-- ================= OBJETS PERSONNALISÉS ================= -->
+<section class="section-cm tight section-alt" id="objets">
+    <div class="container">
+        <div class="section-head">
+            <div>
+                <span class="eyebrow" data-reveal><i class="bi bi-stars"></i> Imprimerie & objets</span>
+                <h2 class="display-lg" data-split>Votre marque <em>sur</em> <em>tous</em> <em>les</em> <em>supports.</em></h2>
+            </div>
+            <a href="{{ url_for('home_blueprint.services_details', service='sale') }}" class="btn-ghost" data-reveal>Toutes les prestations <i class="bi bi-arrow-right"></i></a>
+        </div>
+    </div>
+    <div class="logos prods">
+        <div class="track">
+            {% for f, label in [('rollup.png','Roll-up'), ('tasses.jpg','Tasses'), ('sac.png','Sacs'), ('gilet.png','Gilets'), ('casquettes.png','Casquettes'), ('calendrier.jpg','Calendriers'), ('laniere.jpg','Lanières'), ('badge.png','Badges'), ('tshirt.png','T-shirts'), ('voiture.png','Covering'), ('carnet.png','Agendas'), ('cle-usb.png','Clés USB')] %}
+            <div class="prod-chip"><img src="{{ url_for('static', filename='site/assets/img/profil/prod/' ~ f) }}" alt="{{ label }} personnalisés" loading="lazy"><span>{{ label }}</span></div>
+            {% endfor %}
+        </div>
     </div>
 </section>
 
@@ -224,25 +276,16 @@
             <div class="glow red" style="width:24vw;height:24vw"></div>
             <div class="row g-5 align-items-end">
                 <div class="col-lg-6">
-                    <span class="eyebrow" data-reveal>Contact</span>
-                    <h2 class="display-lg" data-split>Un projet en tête&nbsp;? <em>Parlons-en.</em></h2>
+                    <span class="eyebrow" data-reveal>Devis gratuit</span>
+                    <h2 class="display-lg" data-split>Un projet en tête&nbsp;? <em>Demandez</em> <em>un</em> <em>devis.</em></h2>
                     <div class="d-flex gap-3 mt-4 flex-wrap" data-reveal style="--d:200ms">
                         <a class="btn-ghost" href="tel:+243977252655"><i class="bi bi-telephone"></i> +243 977 252 655</a>
                         <a class="btn-ghost" href="mailto:contact@connectme-pro.com"><i class="bi bi-envelope"></i> E-mail</a>
                     </div>
                 </div>
                 <div class="col-lg-6" data-reveal style="--d:150ms">
-                    <form action="https://formspree.io/f/xkgyjvda" method="POST" class="php-email-form form-cm">
-                        <div class="row">
-                            <div class="col-md-6"><div class="f"><input type="text" name="name" placeholder="Votre nom" required></div></div>
-                            <div class="col-md-6"><div class="f"><input type="email" name="email" placeholder="Votre e-mail" required></div></div>
-                            <div class="col-12"><div class="f"><textarea name="message" rows="3" placeholder="Votre message" required></textarea></div></div>
-                        </div>
-                        <div class="loading">Envoi en cours…</div>
-                        <div class="error-message"></div>
-                        <div class="sent-message">Votre message a été envoyé. Merci !</div>
-                        <button type="submit" class="btn-cm magnetic mt-3">Envoyer <span class="arr"><i class="bi bi-arrow-up-right"></i></span></button>
-                    </form>
+                    {% set devis_title = False %}
+                    {% include 'includes/home/devis_form.html' %}
                 </div>
             </div>
         </div>

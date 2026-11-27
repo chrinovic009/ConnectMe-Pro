@@ -5,10 +5,10 @@
 {% block content %}
 
 {% set hero_crumb = 'Contact' %}
-{% set hero_title = 'Une idée, un projet&nbsp;? <em>Parlons-en.</em>' %}
+{% set hero_title = 'Un projet&nbsp;? <em>Demandez</em> <em>un</em> <em>devis.</em>' %}
 {% set hero_lead = "Nous sommes à votre écoute, du lundi au samedi." %}
 {% set hero_parent = None %}
-{% set hero_img = 'home.jpg' %}
+{% set hero_img = 'profil/hero.jpg' %}
 {% include 'includes/home/page_hero.html' %}
 
 <section class="section-cm" id="contact">
@@ -24,6 +24,10 @@
                     <a class="info-row" href="tel:+243977252655" data-reveal style="--d:80ms">
                         <span class="ic"><i class="bi bi-telephone"></i></span>
                         <div><small>Téléphone</small><span>+243 977 252 655</span></div>
+                    </a>
+                    <a class="info-row" href="tel:+243979510588" data-reveal style="--d:120ms">
+                        <span class="ic"><i class="bi bi-phone"></i></span>
+                        <div><small>Téléphone 2</small><span>+243 979 510 588</span></div>
                     </a>
                     <a class="info-row" href="mailto:contact@connectme-pro.com" data-reveal style="--d:160ms">
                         <span class="ic"><i class="bi bi-envelope"></i></span>
@@ -41,18 +45,8 @@
             </div>
 
             <div class="col-lg-6 offset-lg-1" data-reveal style="--d:150ms">
-                <form action="https://formspree.io/f/xkgyjvda" method="POST" class="php-email-form form-cm form-panel">
-                    <h3 class="display-md mb-4">Écrivez-<em>nous</em></h3>
-                    <div class="row">
-                        <div class="col-md-6"><div class="f"><input type="text" name="name" placeholder="Votre nom" required></div></div>
-                        <div class="col-md-6"><div class="f"><input type="email" name="email" placeholder="Votre e-mail" required></div></div>
-                        <div class="col-12"><div class="f"><textarea name="message" rows="5" placeholder="Parlez-nous de votre projet" required></textarea></div></div>
-                    </div>
-                    <div class="loading">Envoi en cours…</div>
-                    <div class="error-message"></div>
-                    <div class="sent-message">Votre message a été envoyé. Merci !</div>
-                    <button type="submit" class="btn-cm magnetic mt-3">Envoyer <span class="arr"><i class="bi bi-arrow-up-right"></i></span></button>
-                </form>
+                {% set devis_class = 'form-panel' %}
+                {% include 'includes/home/devis_form.html' %}
             </div>
         </div>
 

@@ -8,7 +8,7 @@
 {% set hero_title = 'Des solutions <em>pensées</em> <em>pour</em> <em>durer.</em>' %}
 {% set hero_lead = "Quatre métiers complémentaires pour accompagner votre croissance." %}
 {% set hero_parent = None %}
-{% set hero_img = 'services.jpg' %}
+{% set hero_img = 'profil/hero.jpg' %}
 {% include 'includes/home/page_hero.html' %}
 
 <!-- ================= MÉTIERS ================= -->
@@ -41,7 +41,7 @@
                     <li class="na"><i class="bi bi-x"></i> <span>Application sur mesure</span></li>
                     <li class="na"><i class="bi bi-x"></i> <span>Automatisation par IA</span></li>
                 </ul>
-                <a href="{{ url_for('home_blueprint.contact') }}" class="btn-ghost justify-content-center">Demander un devis <i class="bi bi-arrow-right"></i></a>
+                <a href="{{ url_for('home_blueprint.contact') }}#devis" class="btn-ghost justify-content-center">Demander un devis <i class="bi bi-arrow-right"></i></a>
             </div>
 
             <div class="offer featured" data-reveal style="--d:120ms">
@@ -54,7 +54,7 @@
                     <li><i class="bi bi-check2"></i> <span>Contrôle d'accès biométrique</span></li>
                     <li><i class="bi bi-check2"></i> <span>Maintenance & support</span></li>
                 </ul>
-                <a href="{{ url_for('home_blueprint.contact') }}" class="btn-cm justify-content-between magnetic">Demander un devis <span class="arr"><i class="bi bi-arrow-up-right"></i></span></a>
+                <a href="{{ url_for('home_blueprint.contact') }}#devis" class="btn-cm justify-content-between magnetic">Demander un devis <span class="arr"><i class="bi bi-arrow-up-right"></i></span></a>
             </div>
 
             <div class="offer" data-reveal style="--d:240ms">

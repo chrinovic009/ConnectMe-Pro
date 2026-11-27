@@ -25,7 +25,8 @@
         <div class="tb-row">
             <div class="tb-info">
                 <a href="https://maps.google.com/?q=ConnectMe+Sarl+Lubumbashi" target="_blank" class="d-none d-lg-inline-flex"><i class="bi bi-geo-alt"></i> 104, avenue Adoula, Lubumbashi, RDC</a>
-                <span class="d-none d-md-inline-flex"><i class="bi bi-clock"></i> Lun – Sam · 8h00 – 17h00</span>
+                <a href="tel:+243977252655" class="d-none d-md-inline-flex"><i class="bi bi-telephone"></i> +243 977 252 655</a>
+                <span class="d-none d-xl-inline-flex"><i class="bi bi-clock"></i> Lun – Sam · 8h00 – 17h00</span>
                 <a href="mailto:contact@connectme-pro.com"><i class="bi bi-envelope"></i> contact@connectme-pro.com</a>
             </div>
             <div class="tb-social">
@@ -59,7 +60,7 @@
                 <button class="icon-btn theme-toggle" type="button" aria-label="Changer de thème">
                     <i class="bi bi-moon-stars"></i><i class="bi bi-sun"></i>
                 </button>
-                <a href="{{ url_for('home_blueprint.contact') }}" class="btn-cm header-cta magnetic">Contact <span class="arr"><i class="bi bi-arrow-up-right"></i></span></a>
+                <a href="{{ url_for('home_blueprint.contact') }}#devis" class="btn-cm header-cta magnetic">Demander un devis <span class="arr"><i class="bi bi-arrow-up-right"></i></span></a>
                 <button class="icon-btn burger" type="button" aria-label="Menu" aria-expanded="false">
                     <div><span></span><span></span><span></span></div>
                 </button>
@@ -74,6 +75,7 @@
         <li><a href="{{ url_for(endpoint) }}">{{ label }} <small>0{{ loop.index }}</small></a></li>
         {% endfor %}
         <li><a href="{{ url_for('home_blueprint.contact') }}">Contact <small>07</small></a></li>
+        <li><a href="{{ url_for('home_blueprint.contact') }}#devis">Demander un devis <small>08</small></a></li>
     </ul>
     <div class="m-foot">
         <a class="btn-ghost" href="tel:+243977252655"><i class="bi bi-telephone"></i> +243 977 252 655</a>

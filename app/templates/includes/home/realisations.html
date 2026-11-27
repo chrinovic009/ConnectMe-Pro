@@ -1,14 +1,19 @@
-{# Photos de réalisations ConnectMe : (fichier, libellé, icône, filtre de la galerie, description)
+{# Photos de réalisations ConnectMe (issues du profil de l'entreprise) : (fichier, libellé, icône, filtre de la galerie, description)
    Filtres galerie : app = Fournitures, product = Imprimerie, branding = Services IT, books = Génie civil #}
 {% set realisations = [
-    ('equipe-1.jpg', 'EPI', 'bi-cone-striped', 'app', 'Équipements de protection individuelle'),
-    ('broderie.jpg', 'Broderie', 'bi-scissors', 'product', 'Broderie professionnelle sur textile'),
-    ('dev-1.jpg', 'Développement', 'bi-code-slash', 'branding', 'Plateformes web sur mesure'),
+    ('profil/epi-agent.jpg', 'EPI', 'bi-cone-striped', 'app', 'Équipements de protection individuelle'),
+    ('profil/broderie-machine.jpg', 'Broderie', 'bi-scissors', 'product', 'Broderie industrielle multi-têtes'),
+    ('profil/web.jpg', 'Sites web', 'bi-code-slash', 'branding', 'Sites et applications web sur mesure'),
+    ('profil/imprimerie.jpg', 'Impression', 'bi-printer', 'product', 'Impression numérique et offset'),
+    ('profil/gps.jpg', 'Traceurs GPS', 'bi-geo-alt', 'branding', 'Véhicules localisés en temps réel'),
+    ('profil/prod/epi-kit.jpg', 'Kit EPI', 'bi-shield-check', 'app', 'Casque, gants, protection auditive'),
+    ('profil/visio.jpg', 'Visioconférence', 'bi-camera-video', 'branding', 'Salles de réunion connectées'),
+    ('profil/textile.jpg', 'Textile', 'bi-bag', 'product', 'T-shirts et tenues personnalisés'),
+    ('profil/maintenance.jpg', 'Maintenance', 'bi-tools', 'branding', 'Réparation et maintenance du parc'),
+    ('profil/prod/calendrier.jpg', 'Calendriers', 'bi-calendar3', 'product', 'Calendriers et papeterie'),
+    ('profil/prod/hivis.jpg', 'Haute visibilité', 'bi-person-badge', 'app', 'Vêtements de travail haute visibilité'),
+    ('profil/reseau.jpg', 'Réseaux & IP', 'bi-hdd-network', 'branding', 'Câblage, VoIP et caméras'),
     ('bati.jpg', 'Construction', 'bi-buildings', 'books', 'Ouvrages et bâtiments'),
-    ('impression.jpg', 'Impression', 'bi-printer', 'product', 'Impression tout support'),
-    ('reseaux.jpg', 'Réseaux', 'bi-hdd-network', 'branding', 'Réseaux informatiques'),
     ('hydro-1.jpg', 'Hydraulique', 'bi-water', 'books', 'Réseaux d’eau et hydraulique'),
     ('peinture-1.jpg', 'Finitions', 'bi-paint-bucket', 'books', 'Peinture et finitions'),
-    ('branding.jpg', 'Branding', 'bi-palette', 'product', 'Identité visuelle et branding'),
-    ('bureau-1.jpg', 'Fournitures', 'bi-briefcase', 'app', 'Consommables de bureau'),
 ] %}

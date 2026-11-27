@@ -350,6 +350,32 @@
     requestAnimationFrame(frame);
   });
 
+  /* ---------- Demande de devis : envoi sans recharger la page ---------- */
+  $$(".devis-form").forEach((form) => {
+    const status = $(".devis-status", form);
+    const show = (ok, msg) => {
+      status.className = "devis-status " + (ok ? "ok" : "err");
+      status.innerHTML = `<i class="bi ${ok ? "bi-check-circle" : "bi-exclamation-circle"}"></i> ${msg}`;
+    };
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const req = ["nom", "telephone", "message"].filter((n) => !form.elements[n].value.trim());
+      if (req.length) { show(false, "Merci de renseigner votre nom, votre téléphone et votre besoin."); form.elements[req[0]].focus(); return; }
+      form.classList.add("sending");
+      try {
+        const res = await fetch(form.action, { method: "POST", body: new FormData(form), headers: { "X-Requested-With": "XMLHttpRequest" } });
+        let data = {};
+        try { data = await res.json(); } catch (_) {}
+        if (res.ok && data.ok) { show(true, data.message); form.reset(); }
+        else show(false, data.message || "L'envoi a échoué. Appelez-nous au +243 977 252 655.");
+      } catch (_) {
+        show(false, "Connexion impossible. Réessayez ou appelez-nous au +243 977 252 655.");
+      } finally {
+        form.classList.remove("sending");
+      }
+    });
+  });
+
   /* ---------- Bibliothèques existantes ---------- */
   window.addEventListener("load", () => {
     if (window.GLightbox) GLightbox({ selector: ".glightbox" });

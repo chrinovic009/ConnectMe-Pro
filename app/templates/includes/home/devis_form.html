@@ -1,0 +1,22 @@
+{# Formulaire « Demander un devis » — envoyé par e-mail à contact@connectme-pro.com (route home_blueprint.demande_devis) #}
+<form action="{{ url_for('home_blueprint.demande_devis') }}" method="POST" class="devis-form form-cm {{ devis_class|default('') }}" id="devis" novalidate>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="hp" aria-hidden="true"><label>Site web <input type="text" name="site_web" tabindex="-1" autocomplete="off"></label></div>
+    {% if devis_title is not defined or devis_title %}<h3 class="display-md mb-4">Demander un <em>devis</em></h3>{% endif %}
+    <div class="row">
+        <div class="col-md-6"><div class="f"><input type="text" name="nom" placeholder="Nom complet *" autocomplete="name" required></div></div>
+        <div class="col-md-6"><div class="f"><input type="text" name="entreprise" placeholder="Entreprise" autocomplete="organization"></div></div>
+        <div class="col-md-6"><div class="f"><input type="tel" name="telephone" placeholder="Téléphone *" autocomplete="tel" required></div></div>
+        <div class="col-md-6"><div class="f"><input type="email" name="email" placeholder="E-mail" autocomplete="email"></div></div>
+        <div class="col-12"><div class="f">
+            <select name="service" aria-label="Service souhaité">
+                {% for s in ["Développement web", "Installation de matériel", "Réseau informatique", "Câblage structuré", "Réparation et maintenance", "Systèmes de sécurité", "Télétravail et visioconférence", "Traceurs GPS", "Impression et graphisme", "Objets personnalisés", "Broderie", "Équipements de protection (EPI)", "Consommables bureau et informatique", "Génie civil", "Autre"] %}
+                <option>{{ s }}</option>
+                {% endfor %}
+            </select>
+        </div></div>
+        <div class="col-12"><div class="f"><textarea name="message" rows="4" placeholder="Votre besoin : projet, quantités, délais… *" required></textarea></div></div>
+    </div>
+    <div class="devis-status" role="status" aria-live="polite"></div>
+    <button type="submit" class="btn-cm magnetic mt-3">Envoyer ma demande <span class="arr"><i class="bi bi-send"></i></span></button>
+</form>

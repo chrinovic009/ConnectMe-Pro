@@ -1,18 +1,19 @@
+{% set cm_clients = ['Kapaus Business Service', 'Masterlift', 'Katanga Awards', 'SHE-Q MS', 'CMDC', 'TKM Trading', 'Shaba Wheels', 'Elba Afrika', 'GMB', 'Minex', 'Musal', 'First Women', 'Life HD', 'Collège International', 'Province du Haut-Katanga', 'MTV Malaika', 'MMG', 'KICO'] %}
 <div class="logos">
     <div class="track">
         <a class="logo-chip" href="https://aulia-holding.com" target="_blank" rel="noopener" title="Aulia Holding"><img src="{{ url_for('static', filename='site/assets/img/clients/aulia-holding.png') }}" alt="Aulia Holding"></a>
         {% for p in partenaire %}
         <div class="logo-chip"><img src="{{ p.image }}" alt="Client ConnectMe" loading="lazy"></div>
         {% endfor %}
-        {% for i in range(1, 10) %}
-        <div class="logo-chip"><img src="{{ url_for('static', filename='site/assets/img/clients/client-' ~ i ~ '.png') }}" alt="Client ConnectMe" loading="lazy"></div>
+        {% for name in cm_clients[:9] %}
+        <div class="logo-chip" title="{{ name }}"><img src="{{ url_for('static', filename='site/assets/img/profil/clients/c%02d.png' % loop.index0) }}" alt="{{ name }}" loading="lazy"></div>
         {% endfor %}
     </div>
 </div>
 <div class="logos reverse">
     <div class="track">
-                {% for i in range(10, 19) %}
-        <div class="logo-chip"><img src="{{ url_for('static', filename='site/assets/img/clients/client-' ~ i ~ '.png') }}" alt="Client ConnectMe" loading="lazy"></div>
+        {% for name in cm_clients[9:] %}
+        <div class="logo-chip" title="{{ name }}"><img src="{{ url_for('static', filename='site/assets/img/profil/clients/c%02d.png' % (loop.index0 + 9)) }}" alt="{{ name }}" loading="lazy"></div>
         {% endfor %}
     </div>
 </div>

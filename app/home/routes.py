@@ -761,3 +761,74 @@ def delete_projet(post_id):
     return redirect(url_for("admin_blueprint.visibilite"))
 
 # --------------------------------------------------------------------- pour le formulaire de suppression Fin ------------------------------------------------#
+
+
+# ------------------------------------------------------------------------ demande de devis ----------------------------------------------------------------#
+DEVIS_SERVICES = [
+    "Développement web", "Installation de matériel", "Réseau informatique", "Câblage structuré",
+    "Réparation et maintenance", "Systèmes de sécurité", "Télétravail et visioconférence", "Traceurs GPS",
+    "Impression et graphisme", "Objets personnalisés", "Broderie", "Équipements de protection (EPI)",
+    "Consommables bureau et informatique", "Génie civil", "Autre",
+]
+
+@blueprint.route('/devis', methods=['POST'])
+def demande_devis():
+    """Reçoit le formulaire « Demander un devis » et l'envoie par e-mail à l'adresse officielle."""
+    from flask import current_app
+    from flask_mail import Message
+    from app.extensions import mail
+
+    wants_json = request.headers.get('X-Requested-With') == 'XMLHttpRequest'
+    back = (request.referrer or url_for('home_blueprint.contact')).split('#')[0] + '#devis'
+
+    def reply(ok, msg, code=200):
+        if wants_json:
+            return jsonify({"ok": ok, "message": msg}), code
+        flash(msg, "success" if ok else "error")
+        return redirect(back)
+
+    # Pot de miel anti-robots : ce champ caché doit rester vide
+    if request.form.get('site_web'):
+        return reply(True, "Merci, votre demande a bien été envoyée.")
+
+    f = lambda k, n=500: (request.form.get(k) or '').strip()[:n]
+    nom, entreprise, tel = f('nom', 120), f('entreprise', 120), f('telephone', 40)
+    email, service, message = f('email', 120), f('service', 80), f('message', 4000)
+
+    manquants = [label for label, v in (("votre nom", nom), ("votre téléphone", tel), ("votre besoin", message)) if not v]
+    if manquants:
+        return reply(False, "Merci de renseigner " + ", ".join(manquants) + ".", 400)
+    if email and ('@' not in email or '.' not in email.split('@')[-1]):
+        return reply(False, "L'adresse e-mail semble incorrecte.", 400)
+    if service not in DEVIS_SERVICES:
+        service = "Autre"
+
+    if not current_app.config.get('MAIL_PASSWORD'):
+        current_app.logger.error("Demande de devis non envoyée : MAIL_PASSWORD n'est pas configuré.")
+        return reply(False, "L'envoi est momentanément indisponible. Appelez-nous au +243 977 252 655 ou écrivez à contact@connectme-pro.com.", 503)
+
+    corps = (
+        "Nouvelle demande de devis reçue sur le site ConnectMe\n"
+        "----------------------------------------------------\n"
+        f"Nom        : {nom}\n"
+        f"Entreprise : {entreprise or '-'}\n"
+        f"Téléphone  : {tel}\n"
+        f"E-mail     : {email or '-'}\n"
+        f"Service    : {service}\n"
+        f"Date       : {datetime.now().strftime('%d/%m/%Y %H:%M')}\n\n"
+        f"Besoin :\n{message}\n"
+    )
+    try:
+        msg = Message(
+            subject=f"Demande de devis — {service} — {nom}",
+            recipients=[current_app.config.get('DEVIS_RECIPIENT', 'contact@connectme-pro.com')],
+            body=corps,
+            reply_to=email or None,
+        )
+        mail.send(msg)
+    except Exception as e:
+        current_app.logger.exception("Échec d'envoi de la demande de devis : %s", e)
+        return reply(False, "L'envoi a échoué. Appelez-nous au +243 977 252 655 ou écrivez à contact@connectme-pro.com.", 502)
+
+    return reply(True, "Merci ! Votre demande de devis a bien été envoyée. Nous vous recontactons très vite.")
+# ---------------------------------------------------------------------- demande de devis Fin --------------------------------------------------------------#

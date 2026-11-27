@@ -8,7 +8,7 @@
 {% set hero_title = 'Une vision claire, <em>un</em> <em>savoir-faire</em> <em>local.</em>' %}
 {% set hero_lead = "Visibilité, technologie et construction — réunies sous une même exigence." %}
 {% set hero_parent = None %}
-{% set hero_img = 'about.jpg' %}
+{% set hero_img = 'profil/equipe.jpg' %}
 {% include 'includes/home/page_hero.html' %}
 
 <!-- ================= MANIFESTE ================= -->
@@ -18,7 +18,7 @@
             <div class="col-lg-6">
                 <div class="media-frame img-reveal" style="aspect-ratio: 5 / 4;">
                     <video data-autoplay muted loop playsinline preload="metadata"
-                           poster="{{ url_for('static', filename='site/assets/img/about.jpg') }}">
+                           poster="{{ url_for('static', filename='site/assets/img/profil/equipe.jpg') }}">
                         <source src="{{ url_for('static', filename='site/assets/img/connectme.mp4') }}" type="video/mp4">
                     </video>
                     <a href="{{ url_for('static', filename='site/assets/img/connectme.mp4') }}" class="glightbox play-btn" aria-label="Voir la vidéo"><i class="bi bi-play-fill"></i></a>
@@ -28,8 +28,8 @@
                 <span class="eyebrow" data-reveal>Notre mission</span>
                 <h2 class="display-md" data-split>Une double expertise : <em>visibilité</em> <em>&</em> <em>sécurité.</em></h2>
                 <p class="lead-cm mt-4" data-reveal style="--d:150ms">
-                    ConnectMe conçoit et fournit des services pour les entreprises, les institutions et les particuliers :
-                    solutions web, IoT et mobiles, imprimerie moderne, fournitures et ouvrages de génie civil.
+                    Création et vente de services informatiques pour les entreprises, le gouvernement et les particuliers :
+                    solutions web, IoT et mobiles, design et imprimerie moderne, fournitures et génie civil.
                 </p>
                 <div class="mt-5" data-reveal style="--d:250ms">
                     <a href="{{ url_for('home_blueprint.services') }}" class="btn-cm magnetic">Nos services <span class="arr"><i class="bi bi-arrow-up-right"></i></span></a>
@@ -59,6 +59,28 @@
                 <div class="v"><span data-purecounter-start="0" data-purecounter-end="{{ teamer|length + 6 }}" data-purecounter-duration="2" class="purecounter">0</span></div>
                 <p>Talents</p>
             </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= MISSION & VISION ================= -->
+<section class="section-cm">
+    <div class="container">
+        <div class="section-head">
+            <div>
+                <span class="eyebrow" data-reveal>Ce qui nous fait avancer</span>
+                <h2 class="display-lg" data-split>Mission <em>&</em> <em>vision.</em></h2>
+            </div>
+        </div>
+        <div class="mv-grid">
+            <div class="mv-card" data-reveal><i class="bi bi-bullseye"></i><h3>Mission</h3><p>Répondre à la demande des entreprises et du gouvernement avec des offres fiables, sur mesure.</p></div>
+            <div class="mv-card accent" data-reveal style="--d:120ms"><i class="bi bi-eye"></i><h3>Vision</h3><p>Être le partenaire de qualité de toutes les entreprises du numérique et du gouvernement, en RD Congo et partout.</p></div>
+        </div>
+        <div class="ico-grid mt-4" style="grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));">
+            <div data-reveal><i class="bi bi-people"></i><span>Notre équipe<small>Qualifiée, avec un seul objectif : votre satisfaction totale.</small></span></div>
+            <div data-reveal style="--d:90ms"><i class="bi bi-box-seam"></i><span>Nos produits<small>Une large gamme à Lubumbashi, Kolwezi et Likasi.</small></span></div>
+            <div data-reveal style="--d:180ms"><i class="bi bi-heart"></i><span>L'humain au centre<small>Investir dans l'humain favorise des résultats positifs.</small></span></div>
+            <div data-reveal style="--d:270ms"><i class="bi bi-plus-circle"></i><span>Notre valeur ajoutée<small>Formations, consultations, gestion de vos données.</small></span></div>
         </div>
     </div>
 </section>

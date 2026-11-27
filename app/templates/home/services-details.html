@@ -8,7 +8,7 @@
 {% set hero_title = 'Nos expertises, <em>en</em> <em>profondeur.</em>' %}
 {% set hero_lead = "Chaque service est pensé pour répondre précisément à vos enjeux." %}
 {% set hero_parent = ('home_blueprint.services', 'Services') %}
-{% set hero_img = 'it.jpg' %}
+{% set hero_img = 'profil/serveur.jpg' %}
 {% include 'includes/home/page_hero.html' %}
 
 {% macro gallery(files, group) -%}
@@ -63,7 +63,7 @@
                 <div class="tab-content prose" id="servicesTabContent">
 
                     <div class="tab-pane fade {% if service == 'home' %}show active{% endif %}" id="home" role="tabpanel" aria-labelledby="home-tab">
-                        <img src="{{ url_for('static', filename='site/assets/img/home.jpg')}}" alt="ConnectMe Sarl" class="cover">
+                        <img src="{{ url_for('static', filename='site/assets/img/profil/equipe.jpg')}}" alt="L'équipe ConnectMe" class="cover">
                         <h3>ConnectMe <em>Sarl</em></h3>
                         <p>
                             Une entreprise dynamique et innovante, spécialisée dans des solutions sur mesure pour accompagner la croissance
@@ -79,54 +79,135 @@
                     </div>
 
                     <div class="tab-pane fade {% if service == 'provision' %}show active{% endif %}" id="provision" role="tabpanel" aria-labelledby="provision-tab">
-                        <img src="{{ url_for('static', filename='site/assets/img/epi.jpg')}}" alt="EPI" class="cover">
+                        <img src="{{ url_for('static', filename='site/assets/img/profil/epi-2.jpg')}}" alt="EPI" class="cover">
                         <h3>Équipements de <em>protection</em></h3>
-                        <p>
-                            Casques, gants, lunettes, vêtements de travail, chaussures de sécurité et accessoires spécialisés :
-                            une gamme complète, conforme aux normes et durable. Nous vous conseillons sur les équipements les plus
-                            adaptés aux risques de chaque métier, avec formation à leur utilisation.
-                        </p>
-                        {{ gallery(['equipe-1.jpg', 'equipe-2.jpg', 'equipe-3.jpg', 'equipe-4.jpg', 'equipe-5.jpg', 'equipe-6.jpg', 'equipe-7.jpg'], 'epi') }}
+                        <p>Pour les usines, les mines, le nettoyage et la santé : des EPI conformes aux normes les plus strictes.</p>
+                        <div class="chips-cm">
+                            {% for e in ['Casques', 'Lunettes', 'Masques respiratoires', 'Gants anti-coupures', 'Gants anti-chimiques', 'Vêtements de travail', 'Bottes à embouts renforcés', 'Protection auditive', 'Harnais antichute', 'Genouillères', 'Tabliers et blouses', 'Chaussures antidérapantes'] %}
+                            <span><i class="bi bi-check2"></i> {{ e }}</span>
+                            {% endfor %}
+                        </div>
+                        {{ gallery(['profil/epi-1.jpg', 'profil/epi-3.jpg', 'profil/epi-4.jpg', 'profil/epi-5.jpg', 'profil/epi-6.jpg', 'profil/prod/epi-kit.jpg', 'profil/prod/hivis.jpg', 'profil/prod/bottes.jpg', 'profil/prod/tenue-hivis.jpg', 'profil/prod/tenue.jpg', 'profil/prod/chemise.jpg', 'profil/epi-agent.jpg'], 'epi') }}
+                        <div class="split-media">
+                            <a href="{{ url_for('static', filename='site/assets/img/profil/catalogue-epi.jpg') }}" class="glightbox"><img src="{{ url_for('static', filename='site/assets/img/profil/catalogue-epi.jpg') }}" alt="Catalogue EPI ConnectMe"></a>
+                            <div>
+                                <h4 class="sub">Catalogue <em>EPI</em></h4>
+                                <p>Combinaisons, lunettes, casques, gants et bottes.</p>
+                                <a href="{{ url_for('home_blueprint.contact') }}" class="btn-cm magnetic mt-3">Demander le catalogue <span class="arr"><i class="bi bi-arrow-up-right"></i></span></a>
+                            </div>
+                        </div>
 
-                        <h3>Consommables de <em>bureau</em></h3>
-                        <p>
-                            Papiers, stylos, cartouches, classeurs, enveloppes, accessoires informatiques : une disponibilité
-                            constante pour garantir la continuité de vos activités, avec une logistique efficace.
-                        </p>
+                        <hr>
+                        <h3>Consommables <em>bureau</em> <em>&</em> <em>informatique</em></h3>
+                        <div class="ico-grid">
+                            <div><i class="bi bi-briefcase"></i><span>Fournitures de bureau<small>Papier, classeurs, stylos…</small></span></div>
+                            <div><i class="bi bi-printer"></i><span>Consommables informatiques<small>Cartouches, toners, accessoires</small></span></div>
+                            <div><i class="bi bi-truck"></i><span>Livraison rapide<small>Continuité de vos activités</small></span></div>
+                        </div>
                         {{ gallery(['bureau-1.jpg', 'bureau-2.jpg'], 'bureau') }}
                     </div>
 
                     <div class="tab-pane fade {% if service == 'sale' %}show active{% endif %}" id="sale" role="tabpanel" aria-labelledby="sale-tab">
-                        <img src="{{ url_for('static', filename='site/assets/img/broderie.jpg')}}" alt="Broderie" class="cover">
-                        <h3>Sublimez votre <em>image.</em></h3>
-                        <p>
-                            Design graphique, impression textile et broderie professionnelle : uniformes, événements, cadeaux d'entreprise.
-                            De la conception à la livraison, avec un souci du détail et une finition irréprochable, sur t-shirts,
-                            casquettes, tote bags et bien plus.
-                        </p>
-                        <ul>
-                            <li><i class="bi bi-check2-circle"></i> <span>Créativité sur mesure, fidèle à votre identité.</span></li>
-                            <li><i class="bi bi-check2-circle"></i> <span>Broderie et impression durables, finitions soignées.</span></li>
-                            <li><i class="bi bi-check2-circle"></i> <span>Accompagnement complet, de l'idée à la livraison.</span></li>
-                        </ul>
-                        {{ gallery(['impression.jpg', 'branding.jpg', 'brode.jpg', 'impresseion.jpg'], 'print') }}
+                        <img src="{{ url_for('static', filename='site/assets/img/profil/imprimerie.jpg')}}" alt="Imprimerie ConnectMe" class="cover">
+                        <h3>Imprimerie <em>ConnectMe</em></h3>
+                        <p>De l'idée à la création, à l'impression et à la finition : offset et numérique, pour les entreprises comme pour les particuliers.</p>
+                        <h4 class="sub">Nos <em>11</em> <em>prestations</em></h4>
+                        <div class="ico-grid">
+                            <div><i class="bi bi-printer"></i><span>Impression numérique<small>Petits tirages urgents</small></span></div>
+                            <div><i class="bi bi-layers"></i><span>Impression offset<small>Grands tirages</small></span></div>
+                            <div><i class="bi bi-book"></i><span>Brochures & magazines<small>Reliures, vernis sélectif</small></span></div>
+                            <div><i class="bi bi-flag"></i><span>Signalétique<small>Bâches, enseignes, affiches</small></span></div>
+                            <div><i class="bi bi-gift"></i><span>Objets personnalisés<small>Textile, mugs, stylos…</small></span></div>
+                            <div><i class="bi bi-person-vcard"></i><span>Cartes & papeterie<small>Gaufrage, UV, en-têtes</small></span></div>
+                            <div><i class="bi bi-magic"></i><span>Impression spécialisée<small>Photo, 3D, gravure laser</small></span></div>
+                            <div><i class="bi bi-megaphone"></i><span>Publicité & branding<small>PLV, covering de véhicules</small></span></div>
+                            <div><i class="bi bi-scissors"></i><span>Finitions<small>Laminage, découpe, reliure</small></span></div>
+                            <div><i class="bi bi-ticket-perforated"></i><span>Événements<small>Badges, billets, QR codes</small></span></div>
+                            <div><i class="bi bi-recycle"></i><span>Impression écologique<small>Supports recyclés, FSC</small></span></div>
+                        </div>
+                        <h4 class="sub">Objets <em>personnalisés</em></h4>
+                        {{ gallery(['profil/prod/rollup.png', 'profil/prod/tasses.jpg', 'profil/prod/sac.png', 'profil/prod/gilet.png', 'profil/prod/casquettes.png', 'profil/prod/calendrier.jpg', 'profil/prod/laniere.jpg', 'profil/prod/badge.png', 'profil/prod/tshirt.png', 'profil/prod/voiture.png', 'profil/prod/carnet.png', 'profil/prod/cle-usb.png'], 'objets') }}
+
+                        <hr>
+                        <h3>Broderie <em>professionnelle</em></h3>
+                        <div class="split-media">
+                            <img src="{{ url_for('static', filename='site/assets/img/profil/broderie-machine.jpg')}}" alt="Machine à broder multi-têtes">
+                            <div class="ico-grid" style="grid-template-columns: 1fr 1fr; margin: 0;">
+                                <div><i class="bi bi-shield-check"></i><span>Durabilité<small>Résiste au lavage</small></span></div>
+                                <div><i class="bi bi-gem"></i><span>Esthétique<small>Rendu raffiné</small></span></div>
+                                <div><i class="bi bi-grid"></i><span>Polyvalence<small>Mode, entreprise, événements</small></span></div>
+                                <div><i class="bi bi-people"></i><span>En série<small>Uniformes, textiles pub</small></span></div>
+                            </div>
+                        </div>
+                        {{ gallery(['profil/textile.jpg', 'broderie.jpg', 'brode.jpg', 'branding.jpg'], 'broderie') }}
                     </div>
 
                     <div class="tab-pane fade {% if service == 'maintenance' %}show active{% endif %}" id="maintenance" role="tabpanel" aria-labelledby="maintenance-tab">
-                        <img src="{{ url_for('static', filename='site/assets/img/it.jpg')}}" alt="Services IT" class="cover">
-                        <h3>Des plateformes <em>intelligentes.</em></h3>
-                        <p>
-                            Solutions web sur mesure alliant design moderne, architecture robuste et intelligence artificielle :
-                            développement fullstack, intégration d'API, hébergement cloud et gestion de domaine. L'IA automatise
-                            vos processus et renforce votre efficacité.
-                        </p>
-                        {{ gallery(['dev-1.jpg', 'it.jpg', 'gps.jpg', 'reseaux.jpg'], 'it') }}
+                        <img src="{{ url_for('static', filename='site/assets/img/profil/web.jpg')}}" alt="Sites web réalisés" class="cover" style="object-fit: contain; background: #fff;">
+                        <h3>Développement <em>web</em></h3>
+                        <p>Sites sur mesure ou adaptation de solutions existantes, du cahier des charges à la mise en ligne.</p>
+                        <div class="steps-cm">
+                            <div><i class="bi bi-journal-text"></i>Cahier des charges</div>
+                            <div><i class="bi bi-search"></i>Analyse des besoins</div>
+                            <div><i class="bi bi-diagram-3"></i>Solution technique</div>
+                            <div><i class="bi bi-code-slash"></i>Développement</div>
+                            <div><i class="bi bi-mortarboard"></i>Formation & support</div>
+                        </div>
 
-                        <h3>Infrastructure <em>numérique.</em></h3>
-                        <p>
-                            Réseaux informatiques clé en main pour 5 à 200 usagers : câblage, routage, points d'accès sans fil,
-                            systèmes IP, maintenance des équipements et support utilisateurs — avec documentation, formation et réactivité.
-                        </p>
+                        <hr>
+                        <h3>Support <em>&</em> <em>maintenance</em></h3>
+                        <div class="ico-grid">
+                            <div><i class="bi bi-headset"></i><span>Assistance 24/7</span></div>
+                            <div><i class="bi bi-tools"></i><span>Préventive & corrective</span></div>
+                            <div><i class="bi bi-pc-display"></i><span>Postes, serveurs, imprimantes</span></div>
+                            <div><i class="bi bi-graph-up"></i><span>Surveillance des performances</span></div>
+                            <div><i class="bi bi-hdd-stack"></i><span>Systèmes & virtualisation</span></div>
+                            <div><i class="bi bi-arrow-repeat"></i><span>Mises à jour logicielles</span></div>
+                        </div>
+                        {{ gallery(['profil/maintenance.jpg', 'profil/reparation.jpg', 'profil/serveur.jpg', 'dev-1.jpg'], 'maintenance') }}
+
+                        <hr>
+                        <h3>Réseau <em>informatique</em></h3>
+                        <p>Le système nerveux de votre entreprise : des solutions clé en main de 5 à 200 usagers.</p>
+                        <div class="ico-grid">
+                            <div><i class="bi bi-diagram-3"></i><span>LAN, WAN & Wi-Fi</span></div>
+                            <div><i class="bi bi-ethernet"></i><span>Câblage & routage</span></div>
+                            <div><i class="bi bi-router"></i><span>Points d'accès sans fil</span></div>
+                            <div><i class="bi bi-telephone"></i><span>Téléphonie IP</span></div>
+                            <div><i class="bi bi-camera-video"></i><span>Caméras de surveillance</span></div>
+                            <div><i class="bi bi-bell"></i><span>Alarmes intelligentes</span></div>
+                        </div>
+                        <img src="{{ url_for('static', filename='site/assets/img/profil/reseau.jpg')}}" alt="Téléphonie IP, câblage et caméras" style="border-radius: 18px; width: 100%;">
+
+                        <hr>
+                        <h3>Visioconférence <em>&</em> <em>télétravail</em></h3>
+                        <div class="ico-grid">
+                            <div><i class="bi bi-plug"></i><span>Filage & câblage complet</span></div>
+                            <div><i class="bi bi-display"></i><span>Moniteurs & téléphonie</span></div>
+                            <div><i class="bi bi-shield-lock"></i><span>Configuration de VPN</span></div>
+                            <div><i class="bi bi-people"></i><span>Espaces collaboratifs</span></div>
+                        </div>
+                        <img src="{{ url_for('static', filename='site/assets/img/profil/visio.jpg')}}" alt="Salles de visioconférence" style="border-radius: 18px; width: 100%;">
+
+                        <hr>
+                        <h3>Traceurs <em>GPS</em></h3>
+                        <p>Véhicules, flottes, motos, objets : localisés en temps réel.</p>
+                        <div class="split-media">
+                            <img src="{{ url_for('static', filename='site/assets/img/profil/gps.jpg')}}" alt="Traceur GPS et application de suivi">
+                            <img src="{{ url_for('static', filename='site/assets/img/profil/gps-flotte.jpg')}}" alt="Traceur pour motos, voitures, bus et camions">
+                        </div>
+                        <div class="ico-grid">
+                            <div><i class="bi bi-geo-alt"></i><span>Suivi en temps réel</span></div>
+                            <div><i class="bi bi-fuel-pump"></i><span>Gestion du carburant</span></div>
+                            <div><i class="bi bi-bounding-box"></i><span>Géorepérage & allumage</span></div>
+                            <div><i class="bi bi-power"></i><span>Coupure moteur à distance</span></div>
+                            <div><i class="bi bi-speedometer2"></i><span>Rapport de vitesse</span></div>
+                            <div><i class="bi bi-reception-4"></i><span>Couverture 2G à 4G</span></div>
+                            <div><i class="bi bi-battery-full"></i><span>Batterie 24 h</span></div>
+                            <div><i class="bi bi-graph-up-arrow"></i><span>Kilométrage & rapports</span></div>
+                            <div><i class="bi bi-sim"></i><span>Multi-réseaux eSIM</span></div>
+                            <div><i class="bi bi-life-preserver"></i><span>Support gratuit 7j/7</span></div>
+                        </div>
                     </div>
 
                     <div class="tab-pane fade {% if service == 'financial' %}show active{% endif %}" id="financial" role="tabpanel" aria-labelledby="financial-tab">

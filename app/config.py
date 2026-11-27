@@ -39,6 +39,17 @@ class Config(object):
         'sqlite:///' + os.path.join(basedir, 'db.sqlite3')
     )
 
+    # --- E-mail (demandes de devis) ---------------------------------------
+    # Renseigner ces variables dans .env (local) et dans les variables d'environnement Vercel.
+    MAIL_SERVER = os.getenv('MAIL_SERVER', 'mail.connectme-pro.com')
+    MAIL_PORT = int(os.getenv('MAIL_PORT', '465'))
+    MAIL_USE_SSL = os.getenv('MAIL_USE_SSL', 'True') == 'True'
+    MAIL_USE_TLS = os.getenv('MAIL_USE_TLS', 'False') == 'True'
+    MAIL_USERNAME = os.getenv('MAIL_USERNAME', 'contact@connectme-pro.com')
+    MAIL_PASSWORD = os.getenv('MAIL_PASSWORD')
+    MAIL_DEFAULT_SENDER = os.getenv('MAIL_DEFAULT_SENDER', MAIL_USERNAME)
+    DEVIS_RECIPIENT = os.getenv('DEVIS_RECIPIENT', 'contact@connectme-pro.com')
+
 class ProductionConfig(Config):
     DEBUG = False
 
