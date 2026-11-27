@@ -1,550 +1,252 @@
-<!DOCTYPE html>
-<html lang="en">
+{% extends 'includes/home/layout.html' %}
 
-<head>
-  {% include 'includes/home/head_site.html' %}
-</head>
+{% block body_class %}index-page{% endblock %}
 
-<body class="index-page">
+{% block content %}
+{% from 'includes/home/realisations.html' import realisations %}
 
-  <!-- Topbar -->
-  <div class="topbar bg-light py-2 border-bottom fixed-top">
-    {% include 'includes/home/info.html' %}
-  </div>
+<!-- ================= HERO ================= -->
+<section class="hero-cm" id="hero">
+    <div class="glow blue"></div>
+    <div class="glow red"></div>
+    <div class="grid-lines"></div>
+    <canvas class="cm-network"></canvas>
 
-  <!-- Header principal en dessous -->
-  <header id="header" class="header fixed-top">
-    <div class="container-xl">
-      {% include 'includes/home/header_site.html' %}
+    <!-- Composition d'images -->
+    <div class="hero-visual" aria-hidden="true">
+        <div class="hv a"><img src="{{ url_for('static', filename='site/assets/img/about.jpg') }}" alt=""></div>
+        <div class="hv b"><img src="{{ url_for('static', filename='site/assets/img/about-1.jpg') }}" alt=""></div>
+        <div class="hv c"><img src="{{ url_for('static', filename='site/assets/img/about.jpeg') }}" alt=""></div>
+        <div class="chip one"><span class="ic"><i class="bi bi-patch-check"></i></span><div>Qualité pro<small>Du concept à la livraison</small></div></div>
+        <div class="chip two"><span class="ic"><i class="bi bi-geo-alt"></i></span><div>Lubumbashi<small>RD Congo</small></div></div>
     </div>
-  </header>
 
+    <div class="container">
+      <div class="hero-copy">
+        <span class="eyebrow" data-reveal><span class="dot"></span> ConnectMe Sarl · Lubumbashi, RDC</span>
 
-  <main class="main">
+        <h1 class="display-xl" data-split>Connecter vos idées. <em>Bâtir</em> <em>ce</em> <em>qui</em> <em>dure.</em></h1>
 
-    <!-- Hero Section -->
-    <section id="hero" class="hero section dark-background">
-      {% if current_user.id != compuny.id %}
-        {% include 'includes/home/hero_user.html' %}
-      {% else %}
-        {% include 'includes/home/hero_director.html' %}
-      {% endif %}
-    </section><!-- /Hero Section -->
-
-    <!-- Featured Services Section -->
-    <section id="featured-services" class="featured-services section">
-
-      <div class="container">
-
-        <style>
-          .btn-plus {
-            font-size: 2rem;
-            padding: 8px 12px;
-            transition: all 0.3s ease;
-          }
-        </style>
-
-        <div class="row gy-4">
-
-          <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
-            <div class="service-item item-cyan position-relative">
-              <div class="icon">
-                <i class="bi bi-bag"></i>
-              </div>
-              <a href="{{ url_for('home_blueprint.services_details', service='provision') }}" class="stretched-link">
-                <h3>Fourniture EPI & Consommables Bureau</h3>
-              </a>
-              <p>
-                ConnectMe fournit des équipements de protection individuelle (EPI) et des consommables de bureau fiables et adaptés, pour 
-                garantir la sécurité, le confort et la productivité au quotidien.
-              </p>
-              <a href="" class="btn-get-started btn-plus"><i class="bi bi-arrow-right-circle"></i></a>
-            </div>
-          </div><!-- End Service Item -->
-
-          <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
-            <div class="service-item item-orange position-relative">
-              <div class="icon">
-                <i class="bi bi-palette"></i>
-              </div>
-              <a href="{{ url_for('home_blueprint.services_details', service='sale') }}" class="stretched-link">
-                <h3>Imprimérie</h3>
-              </a>
-              <p>
-                Chez ConnectMe, nous donnons vie à vos idées : visuels, impressions de qualité et broderies professionnelles sur vêtements, 
-                accessoires et textiles. Pour vos uniformes, tenues d’entreprise ou événements, nous valorisons votre image avec passion et précision.
-              </p>
-              <a href="" class="btn-get-started btn-plus"><i class="bi bi-arrow-right-circle"></i></a>
-            </div>
-          </div><!-- End Service Item -->
-
-          <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
-            <div class="service-item item-teal position-relative">
-              <div class="icon">
-                <i class="bi bi-cpu"></i>
-              </div>
-              <a href="{{ url_for('home_blueprint.services_details', service='maintenance') }}" class="stretched-link">
-                <h3>Service IT</h3>
-              </a>
-              <p>
-                Chez ConnectMe, nous concevons des plateformes web modernes, sécurisées et évolutives, intégrant des solutions intelligentes grâce à l’IA. 
-                Du design à l’automatisation, chaque projet est pensé pour simplifier vos processus, valoriser votre image et s’adapter à vos besoins.
-              </p>
-              <a href="" class="btn-get-started btn-plus"><i class="bi bi-arrow-right-circle"></i></a>
-            </div>
-          </div><!-- End Service Item -->
-
-          <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="400">
-            <div class="service-item item-red position-relative">
-              <div class="icon">
-                <i class="bi bi-building"></i>
-              </div>
-              <a href="{{ url_for('home_blueprint.services_details', service='financial') }}" class="stretched-link">
-                <h3>Génie Civil</h3>
-              </a>
-              <p>
-                ConnectMe réalise vos ouvrages en béton, acier et bois — bâtiments, ponts, barrages, réseaux hydrauliques — tout en assurant la 
-                gestion de projets, les conseils techniques et les finitions décoratives intérieures et extérieures.
-              </p>
-              <a href="" class="btn-get-started btn-plus"><i class="bi bi-arrow-right-circle"></i></a>
-            </div>
-          </div><!-- End Service Item -->
+        <div class="hero-sub" data-reveal style="--d:450ms">
+            <p>Une maison, quatre métiers —
+                <span class="rotator">
+                    <span>fournitures</span>
+                    <span>imprimerie</span>
+                    <span>services IT</span>
+                    <span>génie civil</span>
+                </span>
+            </p>
         </div>
 
-      </div>
-
-    </section><!-- /Featured Services Section -->
-
-    <!-- About Section -->
-    <section id="about" class="about section light-background">
-
-      <div class="container">
-
-        <div class="row gy-4">
-          <div class="col-lg-6 position-relative align-self-start" data-aos="fade-up" data-aos-delay="100">
-            <img src="{{ url_for('static', filename='site/assets/img/about.jpg')}}" class="img-fluid" alt="">
-            <a href="{{ url_for('static', filename='site/assets/ConnectMe.mp4')}}" class="glightbox pulsating-play-btn"></a>
-          </div>
-
-          <div class="col-lg-6 content" data-aos="fade-up" data-aos-delay="200"> 
-            <h3>Qui sommes-nous ?</h3>
-
-            <p class="fst-italic">
-              ConnectMe est une société dont l’objet social est la création et la vente de servives pour les entreprises et le 
-              gouvernement, connectMe met à la disposition des entreprises et des individus une large gamme de services varié de 
-              qualité professionnelle couvrant des solutions web, IOT,mobiles ainsi que l’imprimerie moderne.
-            </p>
-
-            <ul>
-              <li style="gap: 5px !important;"><i class="bi bi-check2-all"></i> <strong>Innovation: </strong> Proposer des solutions technologiques modernes et efficaces.</li>
-              <li style="gap: 5px !important;"><i class="bi bi-check2-all"></i> <strong>Engagement: </strong> Prioriser la satisfaction client par un service rapide et fiable.</li>
-              <li style="gap: 5px !important;"><i class="bi bi-check2-all"></i> <strong>Intégrité: </strong> Respecter les normes éthiques et professionnelles.</li>
-              <li style="gap: 5px !important;"><i class="bi bi-check2-all"></i> <strong>Partenariat: </strong> Construire des relations durables avec nos clients et partenaires.</li>
-            </ul>
-
-            <p>
-              Nous accompagnons entreprises et institutions avec des solutions fiables, rapides et adaptées à chaque projet.
-            </p>
-          </div>
-
+        <div class="hero-ctas" data-reveal style="--d:600ms">
+            <a href="{{ url_for('home_blueprint.services') }}" class="btn-cm magnetic">Nos expertises <span class="arr"><i class="bi bi-arrow-up-right"></i></span></a>
+            <a href="{{ url_for('home_blueprint.contact') }}" class="btn-ghost">Démarrer un projet <i class="bi bi-arrow-right"></i></a>
         </div>
-
       </div>
+    </div>
 
-    </section><!-- /About Section -->
+    <div class="hero-pillars">
+        <div class="container">
+            <div class="row-p">
+                <a href="{{ url_for('home_blueprint.services_details', service='provision') }}" data-reveal style="--d:700ms"><span class="num">01</span><i class="bi bi-bag-check"></i><span class="t">Fournitures</span></a>
+                <a href="{{ url_for('home_blueprint.services_details', service='sale') }}" data-reveal style="--d:780ms"><span class="num">02</span><i class="bi bi-palette2"></i><span class="t">Imprimerie</span></a>
+                <a href="{{ url_for('home_blueprint.services_details', service='maintenance') }}" data-reveal style="--d:860ms"><span class="num">03</span><i class="bi bi-cpu"></i><span class="t">Services IT</span></a>
+                <a href="{{ url_for('home_blueprint.services_details', service='financial') }}" data-reveal style="--d:940ms"><span class="num">04</span><i class="bi bi-buildings"></i><span class="t">Génie civil</span></a>
+            </div>
+        </div>
+    </div>
 
-    <!-- Features Section -->
-    <section id="features" class="features section">
+    <div class="scroll-cue">Défiler</div>
+</section>
 
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <h2>Fonctionnalités</h2>
-        <p>Des solutions concrètes, pensées pour simplifier votre quotidien, valoriser votre activité et sécuriser vos opérations.</p>
-      </div><!-- End Section Title -->
+<!-- ================= ENGAGEMENTS ================= -->
+<div class="container">
+    <div class="trust">
+        <div class="t" data-reveal><i class="bi bi-lightning-charge"></i><div><b>Réactivité</b><span>Réponse rapide, délais tenus</span></div></div>
+        <div class="t" data-reveal style="--d:90ms"><i class="bi bi-award"></i><div><b>Qualité</b><span>Finitions professionnelles</span></div></div>
+        <div class="t" data-reveal style="--d:180ms"><i class="bi bi-shield-lock"></i><div><b>Fiabilité</b><span>Normes et sécurité</span></div></div>
+        <div class="t" data-reveal style="--d:270ms"><i class="bi bi-headset"></i><div><b>Proximité</b><span>Un suivi personnalisé</span></div></div>
+    </div>
+</div>
 
-      <div class="container">
+<!-- ================= SERVICES ================= -->
+<section class="section-cm" id="services">
+    <div class="container">
+        <div class="section-head">
+            <div>
+                <span class="eyebrow" data-reveal>Nos métiers</span>
+                <h2 class="display-lg" data-split>Quatre expertises, <em>une</em> <em>exigence.</em></h2>
+            </div>
+            <p class="lead-cm" data-reveal style="--d:200ms">Des solutions concrètes pour simplifier votre quotidien et sécuriser vos opérations.</p>
+        </div>
+        {% include 'includes/home/services_grid.html' %}
+    </div>
+</section>
 
-        <div class="row gy-4 align-items-center features-item">
-          <div class="col-md-5 d-flex align-items-center" data-aos="zoom-out" data-aos-delay="100">
-            <img src="{{ url_for('static', filename='site/assets/img/features-1.png')}}" class="img-fluid" alt="">
-          </div>
-          <div class="col-md-7" data-aos="fade-up" data-aos-delay="100">
-            <h3>Systèmes de sécurité</h3>
-            <p class="fst-italic">
-              Caméras de surveillance, alarmes intelligentes, gestion à distance.
-            </p>
-            <ul>
-              <li><i class="bi bi-check"></i><span>Installation et maintenance de caméras de surveillance haute définition.</span></li>
-              <li><i class="bi bi-check"></i><span>Intégration d’alarmes intelligentes et systèmes de contrôle d’accès.</span></li>
-              <li><i class="bi bi-check"></i><span>Gestion centralisée et surveillance à distance via plateformes sécurisées.</span></li>
-            </ul>
-          </div>
-        </div><!-- Features Item -->
-
-        <div class="row gy-4 align-items-center features-item">
-          <div class="col-md-5 order-1 order-md-2 d-flex align-items-center" data-aos="zoom-out" data-aos-delay="200">
-            <img src="{{ url_for('static', filename='site/assets/img/features-2.png')}}" class="img-fluid" alt="">
-          </div>
-          <div class="col-md-7 order-2 order-md-1" data-aos="fade-up" data-aos-delay="200">
-            <h3>Dévéloppement Web</h3>
-            <p class="fst-italic">
-                Création de sites web modernes, sécurisés et adaptés à vos besoins.
-            </p>
-            <p>
-              Chez ConnectMe, nous créons des plateformes intelligentes, sécurisées et évolutives, alliant design moderne, 
-              développement fullstack et intégration d’IA. Chaque solution est pensée pour automatiser vos processus, valoriser votre image 
-              et s’adapter à vos ambitions.
-            </p>
-          </div>
-        </div><!-- Features Item -->
-
-        <div class="row gy-4 align-items-center features-item">
-          <div class="col-md-5 d-flex align-items-center" data-aos="zoom-out">
-            <img src="{{ url_for('static', filename='site/assets/img/features-3.png')}}" class="img-fluid" alt="">
-          </div>
-          <div class="col-md-7" data-aos="fade-up">
-            <h3>Ingénierie & Réalisation en Génie Civil</h3>
-            <p>
-              Conception, dimensionnement et exécution d’ouvrages structuraux, hydrauliques et décoratifs, avec accompagnement technique complet. 
-              ConnectMe allie expertise, rigueur et créativité pour bâtir durablement et valoriser chaque espace.
-            </p>
-            <ul>
-              <li><i class="bi bi-check"></i> <span>Conception, dimensionnement et réalisation de batiments (en béton, acier et bois), ponts, barrages.</span></li>
-              <li><i class="bi bi-check"></i> <span>Réalisation des réseaux d'eau, des stations d'épuration, des canaux.</span></li>
-              <li><i class="bi bi-check"></i> <span>Décoration, design intérieur, extérieur, plafond, mastics et peinture.</span></li>
-            </ul>
-          </div>
-        </div><!-- Features Item -->
-
-        <div class="row gy-4 align-items-center features-item">
-          <div class="col-md-5 order-1 order-md-2 d-flex align-items-center" data-aos="zoom-out">
-            <img src="{{ url_for('static', filename='site/assets/img/features-4.jpg')}}" class="img-fluid" alt="">
-          </div>
-          <div class="col-md-7 order-2 order-md-1" data-aos="fade-up">
-            <h3>Impression sur tout support</h3>
-            <p class="fst-italic">
-              Impression professionnelle sur textile, papier, objets publicitaires et supports variés. Personnalisation sur mesure pour valoriser votre marque, vos événements ou vos projets, avec des finitions de qualité et un accompagnement dédié.
-            </p>
-            <p>
-                Soucieux de vous proposer des impressions qui répondent à vos exigences en matière de
-                conception et façonnage, notre équipe est disponible pour vous
-                accompagner tout au long du processus: de l'idée à la création, à l'impression et
-                à la finition.
-            </p>
-          </div>
-        </div><!-- Features Item -->
-
-      </div>
-
-    </section><!-- /Features Section -->
-
-    <!-- Team Section -->
-    <section id="team" class="team section">
-
-      <div class="container">
-
-        <div class="row gy-5">
-
-          {% for b in teamer %}
-            <div class="col-lg-3 col-md-6 member" data-aos="fade-up" data-aos-delay="100">
-              <div class="member-img">
-                <img src="{{ b.image }}" class="img-fluid" alt="">
-                <div class="social">
-                  <a href="{{ b.facebook }}"><i class="bi bi-facebook"></i></a>
-                  <a href="{{ b.insta }}"><i class="bi bi-instagram"></i></a>
-                  <a href="{{ b.linked }}"><i class="bi bi-linkedin"></i></a>
+<!-- ================= MANIFESTE ================= -->
+<section class="section-cm section-alt" id="about">
+    <div class="container">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-5">
+                <div class="media-frame img-reveal">
+                    <video data-autoplay muted loop playsinline preload="metadata"
+                           poster="{{ url_for('static', filename='site/assets/img/about.jpg') }}">
+                        <source src="{{ url_for('static', filename='site/assets/img/connectme.mp4') }}" type="video/mp4">
+                    </video>
+                    <a href="{{ url_for('static', filename='site/assets/img/connectme.mp4') }}" class="glightbox play-btn" aria-label="Voir la vidéo"><i class="bi bi-play-fill"></i></a>
+                    <div class="badge-float">
+                        <img class="logo-dark" src="{{ url_for('static', filename='site/assets/img/brand/cm-mark-white.png') }}" alt="">
+                        <img class="logo-light" src="{{ url_for('static', filename='site/assets/img/brand/cm-mark-color.png') }}" alt="">
+                        Né à Lubumbashi
+                    </div>
                 </div>
-              </div>
-              <div class="member-info text-center">
-                <h4>{{ b.name }}</h4>
-                <span>{{ b.poste }}</span>
-                <p>
-                  {% if b.poste == 'CEO' or b.poste == 'Ceo'%} 
-                    À la tête de notre vision, un leadership engagé qui allie stratégie, innovation et proximité terrain.
-                  {% endif %}
-                </p>
-              </div>
-            </div><!-- End Team Member -->
-          {% endfor %}
+            </div>
+            <div class="col-lg-6 offset-lg-1">
+                <span class="eyebrow" data-reveal>Qui sommes-nous</span>
+                <h2 class="display-lg" data-split>Une maison, <em>quatre</em> <em>savoir-faire.</em></h2>
+                <p class="lead-cm mt-4" data-reveal style="--d:150ms">Nous accompagnons entreprises, institutions et particuliers avec des solutions fiables, rapides et taillées pour chaque projet.</p>
 
-          <div class="col-lg-3 col-md-6 member" data-aos="fade-up" data-aos-delay="100">
-            <div class="member-img">
-              <img src="{{ url_for('static', filename='site/assets/img/team/aris.png')}}" class="img-fluid" alt="">
-              <div class="social">
-                <a href="" target="_blank"><i class="bi bi-facebook"></i></a>
-                <a href="" target="_blank"><i class="bi bi-instagram"></i></a>
-                <a href="" target="_blank"><i class="bi bi-linkedin"></i></a>
-              </div>
-            </div>
-            <div class="member-info text-center">
-              <h4>Aris Mwehu</h4>
-              <span>CEO</span>
-              <p>
-                À la tête de notre vision, un leadership engagé qui allie stratégie, innovation et proximité terrain.
-              </p>
-            </div>
-          </div><!-- End Team Member -->
+                <div class="values">
+                    <div class="value" data-reveal style="--d:100ms"><i class="bi bi-lightbulb"></i><div><h4>Innovation</h4><p>Des solutions modernes et efficaces.</p></div></div>
+                    <div class="value" data-reveal style="--d:180ms"><i class="bi bi-lightning-charge"></i><div><h4>Engagement</h4><p>Un service rapide et fiable.</p></div></div>
+                    <div class="value" data-reveal style="--d:260ms"><i class="bi bi-shield-check"></i><div><h4>Intégrité</h4><p>Des normes éthiques et professionnelles.</p></div></div>
+                    <div class="value" data-reveal style="--d:340ms"><i class="bi bi-people"></i><div><h4>Partenariat</h4><p>Des relations qui durent.</p></div></div>
+                </div>
 
-          <div class="col-lg-3 col-md-6 member" data-aos="fade-up" data-aos-delay="100">
-            <div class="member-img">
-              <img src="{{ url_for('static', filename='site/assets/img/team/joelle.png')}}" class="img-fluid" alt="">
-              <div class="social">
-                <a href="" target="_blank"><i class="bi bi-facebook"></i></a>
-                <a href="" target="_blank"><i class="bi bi-instagram"></i></a>
-                <a href="" target="_blank"><i class="bi bi-linkedin"></i></a>
-              </div>
+                <div class="mt-5" data-reveal style="--d:400ms">
+                    <a href="{{ url_for('home_blueprint.about') }}" class="link-arrow">Notre histoire <i class="bi bi-arrow-right"></i></a>
+                </div>
             </div>
-            <div class="member-info text-center">
-              <h4>Joelle Chenge</h4>
-              <span>OFFICER MANAGER</span>
-              <p>
-                Gestion des opérations administratives, assurer bon fonctionnement, coordination d'équipes et satisfaction client.
-              </p>
-            </div>
-          </div><!-- End Team Member -->
+        </div>
+    </div>
+</section>
 
-          <div class="col-lg-3 col-md-6 member" data-aos="fade-up" data-aos-delay="100">
-            <div class="member-img">
-              <img src="{{ url_for('static', filename='site/assets/img/team/chris.png')}}" class="img-fluid" alt="">
-              <div class="social">
-                <a href="https://www.instagram.com/chrinovic009" target="_blank"><i class="bi bi-instagram"></i></a>
-                <a href="https://github.com/chrinovic009" target="_blank"><i class="bi bi-github"></i></a>
-                <a href="https://www.linkedin.com/in/chrinovic-nyembo" target="_blank"><i class="bi bi-linkedin"></i></a>
-              </div>
-            </div>
-            <div class="member-info text-center">
-              <h4>Chrinovic Nyembo</h4>
-              <span>Dévéloppeur Fullstack</span>
-              <p>
-                Concevoir des solutions digitales modernes, sécurisées et adaptées aux besoins clients.
-              </p>
-            </div>
-          </div><!-- End Team Member -->
+{% include 'includes/home/values_marquee.html' %}
 
-          <div class="col-lg-3 col-md-6 member" data-aos="fade-up" data-aos-delay="100">
-            <div class="member-img">
-              <img src="{{ url_for('static', filename='site/assets/img/team/guy.png')}}" class="img-fluid" alt="">
-              <div class="social">
-                <a href="" target="_blank"><i class="bi bi-facebook"></i></a>
-                <a href="" target="_blank"><i class="bi bi-instagram"></i></a>
-                <a href="" target="_blank"><i class="bi bi-linkedin"></i></a>
-              </div>
+<!-- ================= EXPERTISE ================= -->
+<section class="section-cm" id="features">
+    <div class="container">
+        <div class="section-head">
+            <div>
+                <span class="eyebrow" data-reveal>Ce que nous réalisons</span>
+                <h2 class="display-lg" data-split>Du concept <em>à</em> <em>l'ouvrage.</em></h2>
             </div>
-            <div class="member-info text-center">
-              <h4>Guy Kapend</h4>
-              <span>DIRTECH</span>
-              <p>
-                Diriger direction technique, superviser projets, garantir innovation, qualité, performance solutions techniques.
-              </p>
-            </div>
-          </div><!-- End Team Member -->
-
-          <div class="col-lg-3 col-md-6 member" data-aos="fade-up" data-aos-delay="100">
-            <div class="member-img">
-              <img src="{{ url_for('static', filename='site/assets/img/team/simon.png')}}" class="img-fluid" alt="">
-              <div class="social">
-                <a href="" target="_blank"><i class="bi bi-facebook"></i></a>
-                <a href="" target="_blank"><i class="bi bi-instagram"></i></a>
-                <a href="" target="_blank"><i class="bi bi-linkedin"></i></a>
-              </div>
-            </div>
-            <div class="member-info text-center">
-              <h4>Simon Kasompe</h4>
-              <span>Ingénieur Civil</span>
-              <p>
-                Concevoir, superviser réalisation ouvrages structuraux, hydrauliques, décoratifs, alliant rigueur technique, créativité.
-              </p>
-            </div>
-          </div><!-- End Team Member -->
-
-          <div class="col-lg-3 col-md-6 member" data-aos="fade-up" data-aos-delay="100">
-            <div class="member-img">
-              <img src="{{ url_for('static', filename='site/assets/img/team/gloire.png')}}" class="img-fluid" alt="">
-              <div class="social">
-                <a href="" target="_blank"><i class="bi bi-facebook"></i></a>
-                <a href="" target="_blank"><i class="bi bi-instagram"></i></a>
-                <a href="" target="_blank"><i class="bi bi-linkedin"></i></a>
-              </div>
-            </div>
-            <div class="member-info text-center">
-              <h4>Gloire Githo</h4>
-              <span>Designer</span>
-              <p>
-                Créer visuels modernes, impactants, valorisant image clients, supports communication.
-              </p>
-            </div>
-          </div><!-- End Team Member -->
-
         </div>
 
-      </div>
+        <div class="expertise">
+            <a href="{{ url_for('home_blueprint.services_details', service='maintenance') }}" class="exp-row" data-reveal>
+                <span class="n">01</span>
+                <h3>Sécurité & réseaux</h3>
+                <div class="mobile-img"><img src="{{ url_for('static', filename='site/assets/img/features-1.png') }}" alt="" loading="lazy"></div>
+                <div class="tags"><span>Vidéosurveillance HD</span><span>Alarmes</span><span>Contrôle d'accès</span></div>
+                <span class="arrow"><i class="bi bi-arrow-right"></i></span>
+            </a>
+            <a href="{{ url_for('home_blueprint.services_details', service='maintenance') }}" class="exp-row" data-reveal>
+                <span class="n">02</span>
+                <h3>Développement web</h3>
+                <div class="mobile-img"><img src="{{ url_for('static', filename='site/assets/img/dev-1.jpg') }}" alt="" loading="lazy"></div>
+                <div class="tags"><span>Fullstack</span><span>IA</span><span>Automatisation</span></div>
+                <span class="arrow"><i class="bi bi-arrow-right"></i></span>
+            </a>
+            <a href="{{ url_for('home_blueprint.services_details', service='financial') }}" class="exp-row" data-reveal>
+                <span class="n">03</span>
+                <h3>Ingénierie civile</h3>
+                <div class="mobile-img"><img src="{{ url_for('static', filename='site/assets/img/structure-2.jpg') }}" alt="" loading="lazy"></div>
+                <div class="tags"><span>Bâtiments</span><span>Hydraulique</span><span>Décoration</span></div>
+                <span class="arrow"><i class="bi bi-arrow-right"></i></span>
+            </a>
+            <a href="{{ url_for('home_blueprint.services_details', service='sale') }}" class="exp-row" data-reveal>
+                <span class="n">04</span>
+                <h3>Impression tout support</h3>
+                <div class="mobile-img"><img src="{{ url_for('static', filename='site/assets/img/features-4.jpg') }}" alt="" loading="lazy"></div>
+                <div class="tags"><span>Textile</span><span>Papier</span><span>Objets</span></div>
+                <span class="arrow"><i class="bi bi-arrow-right"></i></span>
+            </a>
+        </div>
+    </div>
+    <div class="exp-float" aria-hidden="true">
+        <img src="{{ url_for('static', filename='site/assets/img/features-1.png')}}" alt="">
+        <img src="{{ url_for('static', filename='site/assets/img/dev-1.jpg')}}" alt="">
+        <img src="{{ url_for('static', filename='site/assets/img/structure-2.jpg')}}" alt="">
+        <img src="{{ url_for('static', filename='site/assets/img/features-4.jpg')}}" alt="">
+    </div>
+</section>
 
-    </section><!-- /Team Section -->
-
-    <!-- Clients Section -->
-    <section id="clients" class="clients section">
-
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <h2>Nos Clients</h2>
-        <p>Ils nous ont fait confiance — des collaborations solides, bâties sur l’écoute, la qualité et les résultats.</p>
-      </div><!-- End Section Title -->
-
-      <div class="container">
-
-        <div class="swiper init-swiper">
-          <script type="application/json" class="swiper-config">
-            {
-              "loop": true,
-              "speed": 600,
-              "autoplay": {
-                "delay": 5000
-              },
-              "slidesPerView": "auto",
-              "pagination": {
-                "el": ".swiper-pagination",
-                "type": "bullets",
-                "clickable": true
-              },
-              "breakpoints": {
-                "320": {
-                  "slidesPerView": 2,
-                  "spaceBetween": 40
-                },
-                "480": {
-                  "slidesPerView": 3,
-                  "spaceBetween": 60
-                },
-                "640": {
-                  "slidesPerView": 4,
-                  "spaceBetween": 80
-                },
-                "992": {
-                  "slidesPerView": 6,
-                  "spaceBetween": 120
-                }
-              }
-            }
-          </script>
-
-          <div class="swiper-wrapper align-items-center">
-            {% for p in partenaire %}
-              <div class="swiper-slide">
-                <img src="{{ p.image }}" class="img-fluid" alt="">
-              </div>
+<!-- ================= RÉALISATIONS EN IMAGES ================= -->
+<section class="section-cm tight" id="realisations">
+    <div class="container">
+        <div class="section-head">
+            <div>
+                <span class="eyebrow" data-reveal><i class="bi bi-camera"></i> Sur le terrain</span>
+                <h2 class="display-lg" data-split>Nos réalisations <em>en</em> <em>images.</em></h2>
+            </div>
+            <a href="{{ url_for('home_blueprint.portfolio') }}" class="btn-ghost" data-reveal>Voir la galerie <i class="bi bi-arrow-right"></i></a>
+        </div>
+    </div>
+    <div class="photo-strip">
+        <div class="track">
+            {% for img, label, icon, cat, desc in realisations %}
+            <a href="{{ url_for('home_blueprint.portfolio') }}"><img src="{{ url_for('static', filename='site/assets/img/' ~ img) }}" alt="{{ label }}" loading="lazy"><span><i class="bi {{ icon }}"></i> {{ label }}</span></a>
             {% endfor %}
-            <div class="swiper-slide">
-                <img src="../../static/site/assets/img/clients/client-13.png" class="img-fluid" alt="">
-            </div>
-            <div class="swiper-slide">
-                <img src="../../static/site/assets/img/clients/client-14.png" class="img-fluid" alt="">
-            </div>
-            <div class="swiper-slide">
-                <img src="../../static/site/assets/img/clients/client-15.png" class="img-fluid" alt="">
-            </div>
-            <div class="swiper-slide">
-                <img src="../../static/site/assets/img/clients/client-16.png" class="img-fluid" alt="">
-            </div>
-            <div class="swiper-slide">
-                <img src="../../static/site/assets/img/clients/client-17.png" class="img-fluid" alt="">
-            </div>
-            <div class="swiper-slide">
-                <img src="../../static/site/assets/img/clients/client-18.png" class="img-fluid" alt="">
-            </div>
-            <div class="swiper-slide">
-                <img src="../../static/site/assets/img/clients/client-1.png" class="img-fluid" alt="">
-            </div>
-            <div class="swiper-slide">
-                <img src="../../static/site/assets/img/clients/client-2.png" class="img-fluid" alt="">
-            </div>
-            <div class="swiper-slide">
-                <img src="../../static/site/assets/img/clients/client-3.png" class="img-fluid" alt="">
-            </div>
-            <div class="swiper-slide">
-                <img src="../../static/site/assets/img/clients/client-4.png" class="img-fluid" alt="">
-            </div>
-            <div class="swiper-slide">
-                <img src="../../static/site/assets/img/clients/client-5.png" class="img-fluid" alt="">
-            </div>
-            <div class="swiper-slide">
-                <img src="../../static/site/assets/img/clients/client-6.png" class="img-fluid" alt="">
-            </div>
-            <div class="swiper-slide">
-                <img src="../../static/site/assets/img/clients/client-7.png" class="img-fluid" alt="">
-            </div>
-            <div class="swiper-slide">
-                <img src="../../static/site/assets/img/clients/client-8.png" class="img-fluid" alt="">
-            </div>
-            <div class="swiper-slide">
-                <img src="../../static/site/assets/img/clients/client-9.png" class="img-fluid" alt="">
-            </div>
-            <div class="swiper-slide">
-                <img src="../../static/site/assets/img/clients/client-10.png" class="img-fluid" alt="">
-            </div>
-            <div class="swiper-slide">
-                <img src="../../static/site/assets/img/clients/client-11.png" class="img-fluid" alt="">
-            </div>
-            <div class="swiper-slide">
-                <img src="../../static/site/assets/img/clients/client-12.png" class="img-fluid" alt="">
-            </div>
-          </div>
         </div>
+    </div>
+</section>
 
-      </div>
-
-    </section><!-- /Clients Section -->
-
-    <!-- Contact Section -->
-    <section id="contact" class="contact section">
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="row gy-4">
-
-          <!-- modify this form HTML and place wherever you want your form -->
-
-          <div class="col-lg-12">
-            <form action="https://formspree.io/f/xkgyjvda" method="POST" class="php-email-form" data-aos="fade-up" data-aos-delay="500">
-              <div class="row gy-4">
-
-                <div class="col-md-6">
-                  <input type="text" name="name" class="form-control" placeholder="Votre Nom" required="">
-                </div>
-
-                <div class="col-md-6 ">
-                  <input type="email" class="form-control" name="email" placeholder="Votre Email" required="">
-                </div>
-
-                <div class="col-md-12">
-                  <textarea class="form-control" name="message" rows="4" placeholder="Message" required=""></textarea>
-                </div>
-
-                <div class="col-md-12 text-center">
-                  <div class="loading">Chargement</div>
-                  <div class="error-message"></div>
-                  <div class="sent-message">Votre message a été envoyé. Merci!</div>
-
-                  <button type="submit">Envoyer</button>
-                </div>
-
-              </div>
-            </form>
-          </div><!-- End Contact Form -->
-
+<!-- ================= ÉQUIPE ================= -->
+<section class="section-cm section-alt" id="team">
+    <div class="container">
+        <div class="section-head">
+            <div>
+                <span class="eyebrow" data-reveal>L'équipe</span>
+                <h2 class="display-lg" data-split>Des talents <em>complémentaires.</em></h2>
+            </div>
+            <a href="{{ url_for('home_blueprint.team') }}" class="btn-ghost" data-reveal>Toute l'équipe <i class="bi bi-arrow-right"></i></a>
         </div>
+        {% include 'includes/home/team_grid.html' %}
+    </div>
+</section>
 
-      </div>
+<!-- ================= CLIENTS ================= -->
+<section class="section-cm tight" id="clients">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="eyebrow" data-reveal>Ils nous font confiance</span>
+        </div>
+    </div>
+    {% include 'includes/home/clients_marquee.html' %}
+</section>
 
-    </section><!-- /Contact Section -->
+<!-- ================= CONTACT ================= -->
+<section class="section-cm" id="contact">
+    <div class="container">
+        <div class="cta-band">
+            <div class="glow blue" style="width:30vw;height:30vw"></div>
+            <div class="glow red" style="width:24vw;height:24vw"></div>
+            <div class="row g-5 align-items-end">
+                <div class="col-lg-6">
+                    <span class="eyebrow" data-reveal>Contact</span>
+                    <h2 class="display-lg" data-split>Un projet en tête&nbsp;? <em>Parlons-en.</em></h2>
+                    <div class="d-flex gap-3 mt-4 flex-wrap" data-reveal style="--d:200ms">
+                        <a class="btn-ghost" href="tel:+243977252655"><i class="bi bi-telephone"></i> +243 977 252 655</a>
+                        <a class="btn-ghost" href="mailto:contact@connectme-pro.com"><i class="bi bi-envelope"></i> E-mail</a>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-reveal style="--d:150ms">
+                    <form action="https://formspree.io/f/xkgyjvda" method="POST" class="php-email-form form-cm">
+                        <div class="row">
+                            <div class="col-md-6"><div class="f"><input type="text" name="name" placeholder="Votre nom" required></div></div>
+                            <div class="col-md-6"><div class="f"><input type="email" name="email" placeholder="Votre e-mail" required></div></div>
+                            <div class="col-12"><div class="f"><textarea name="message" rows="3" placeholder="Votre message" required></textarea></div></div>
+                        </div>
+                        <div class="loading">Envoi en cours…</div>
+                        <div class="error-message"></div>
+                        <div class="sent-message">Votre message a été envoyé. Merci !</div>
+                        <button type="submit" class="btn-cm magnetic mt-3">Envoyer <span class="arr"><i class="bi bi-arrow-up-right"></i></span></button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
 
-  </main>
-
-  <footer id="footer" class="footer dark-background">
-    {% include 'includes/home/footer_site.html' %}
-  </footer>
-
-  {% include 'includes/home/script_site.html' %}
-
-</body>
-
-</html>
+{% endblock %}

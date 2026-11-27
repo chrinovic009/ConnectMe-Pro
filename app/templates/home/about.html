@@ -1,352 +1,161 @@
-<!DOCTYPE html>
-<html lang="en">
+{% extends 'includes/home/layout.html' %}
 
-<head>
-  {% include 'includes/home/head_site.html' %}
-</head>
+{% block body_class %}about-page{% endblock %}
 
-<body class="about-page">
+{% block content %}
 
-  <!-- Topbar -->
-  <div class="topbar bg-light py-2 border-bottom fixed-top">
-    {% include 'includes/home/info.html' %}
-  </div>
+{% set hero_crumb = 'À propos' %}
+{% set hero_title = 'Une vision claire, <em>un</em> <em>savoir-faire</em> <em>local.</em>' %}
+{% set hero_lead = "Visibilité, technologie et construction — réunies sous une même exigence." %}
+{% set hero_parent = None %}
+{% set hero_img = 'about.jpg' %}
+{% include 'includes/home/page_hero.html' %}
 
-  <header id="header" class="header d-flex align-items-center fixed-top">
-    {% include 'includes/home/header_site.html' %}
-  </header>
-
-  <main class="main">
-
-    <!-- Page Title -->
-    <div class="page-title dark-background">
-      <div class="container position-relative">
-        <h1>A propos</h1>
-        <p>Une vision claire, des valeurs solides et un savoir-faire local au service de vos projets.</p>
-        <nav class="breadcrumbs">
-          <ol>
-            <li><a href="{{ url_for('home_blueprint.home') }}">Acceuil</a></li>
-            <li class="current">A propos</li>
-          </ol>
-        </nav>
-      </div>
-    </div><!-- End Page Title -->
-
-    <!-- About Section -->
-    <section id="about" class="about section light-background">
-
-      <div class="container">
-
-        <div class="row gy-4">
-          <div class="col-lg-6 position-relative align-self-start" data-aos="fade-up" data-aos-delay="100">
-            <img src="{{ url_for('static', filename='site/assets/img/about.jpg')}}" class="img-fluid" alt="">
-            <a href="{{ url_for('static', filename='site/assets/ConnectMe.mp4')}}" class="glightbox pulsating-play-btn"></a>
-          </div>
-
-          <div class="col-lg-6 content" data-aos="fade-up" data-aos-delay="200"> 
-            <h3>Une expertise double : visibilité & sécurité</h3>
-
-            <p class="fst-italic">
-              ConnectMe est une société dont l’objet social est la création et la vente de servives pour les entreprises et le 
-              gouvernement, connectMe met à la disposition des entreprises et des individus une large gamme de services varié de 
-              qualité professionnelle couvrant des solutions web, IOT,mobiles ainsi que l’imprimerie moderne.
-            </p>
-
-            <ul>
-              <li style="gap: 5px !important;"><i class="bi bi-check2-all"></i> <strong>Innovation: </strong> Proposer des solutions technologiques modernes et efficaces.</li>
-              <li style="gap: 5px !important;"><i class="bi bi-check2-all"></i> <strong>Engagement: </strong> Prioriser la satisfaction client par un service rapide et fiable.</li>
-              <li style="gap: 5px !important;"><i class="bi bi-check2-all"></i> <strong>Intégrité: </strong> Respecter les normes éthiques et professionnelles.</li>
-              <li style="gap: 5px !important;"><i class="bi bi-check2-all"></i> <strong>Partenariat: </strong> Construire des relations durables avec nos clients et partenaires.</li>
-            </ul>
-
-            <p>
-              Nous accompagnons entreprises et institutions avec des solutions fiables, rapides et adaptées à chaque projet.
-            </p>
-          </div>
-
+<!-- ================= MANIFESTE ================= -->
+<section class="section-cm" id="about">
+    <div class="container">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-6">
+                <div class="media-frame img-reveal" style="aspect-ratio: 5 / 4;">
+                    <video data-autoplay muted loop playsinline preload="metadata"
+                           poster="{{ url_for('static', filename='site/assets/img/about.jpg') }}">
+                        <source src="{{ url_for('static', filename='site/assets/img/connectme.mp4') }}" type="video/mp4">
+                    </video>
+                    <a href="{{ url_for('static', filename='site/assets/img/connectme.mp4') }}" class="glightbox play-btn" aria-label="Voir la vidéo"><i class="bi bi-play-fill"></i></a>
+                </div>
+            </div>
+            <div class="col-lg-5 offset-lg-1">
+                <span class="eyebrow" data-reveal>Notre mission</span>
+                <h2 class="display-md" data-split>Une double expertise : <em>visibilité</em> <em>&</em> <em>sécurité.</em></h2>
+                <p class="lead-cm mt-4" data-reveal style="--d:150ms">
+                    ConnectMe conçoit et fournit des services pour les entreprises, les institutions et les particuliers :
+                    solutions web, IoT et mobiles, imprimerie moderne, fournitures et ouvrages de génie civil.
+                </p>
+                <div class="mt-5" data-reveal style="--d:250ms">
+                    <a href="{{ url_for('home_blueprint.services') }}" class="btn-cm magnetic">Nos services <span class="arr"><i class="bi bi-arrow-up-right"></i></span></a>
+                </div>
+            </div>
         </div>
+    </div>
+</section>
 
-      </div>
-
-    </section><!-- /About Section -->
-
-    <!-- Stats Section -->
-    <section id="stats" class="stats section light-background">
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="row gy-4">
-
-          <div class="col-lg-3 col-md-6">
-            <div class="stats-item text-center w-100 h-100">
-              <span data-purecounter-start="0" data-purecounter-end="{{ partenaire|length + 538 }}" data-purecounter-duration="1" class="purecounter"></span>
-              <p>Clients</p>
+<!-- ================= CHIFFRES ================= -->
+<section class="section-cm tight" id="stats">
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat" data-reveal>
+                <div class="v"><span data-purecounter-start="0" data-purecounter-end="{{ partenaire|length + 538 }}" data-purecounter-duration="2" class="purecounter">0</span><sup>+</sup></div>
+                <p>Clients</p>
             </div>
-          </div><!-- End Stats Item -->
-
-          <div class="col-lg-3 col-md-6">
-            <div class="stats-item text-center w-100 h-100">
-              <span data-purecounter-start="0" data-purecounter-end="{{ partenaire_all|length +  427}}" data-purecounter-duration="1" class="purecounter"></span>
-              <p>Clients Satisfaits</p>
+            <div class="stat" data-reveal style="--d:100ms">
+                <div class="v"><span data-purecounter-start="0" data-purecounter-end="{{ partenaire_all|length + 427 }}" data-purecounter-duration="2" class="purecounter">0</span><sup>+</sup></div>
+                <p>Clients satisfaits</p>
             </div>
-          </div><!-- End Stats Item -->
-
-          <div class="col-lg-3 col-md-6">
-            <div class="stats-item text-center w-100 h-100">
-              <span data-purecounter-start="0" data-purecounter-end="{{ projet|length + 23 }}" data-purecounter-duration="1" class="purecounter"></span>
-              <p>Projets</p>
+            <div class="stat" data-reveal style="--d:200ms">
+                <div class="v"><span data-purecounter-start="0" data-purecounter-end="{{ projet|length + 23 }}" data-purecounter-duration="2" class="purecounter">0</span><sup>+</sup></div>
+                <p>Projets</p>
             </div>
-          </div><!-- End Stats Item -->
-
-          <div class="col-lg-3 col-md-6">
-            <div class="stats-item text-center w-100 h-100">
-              <span data-purecounter-start="0" data-purecounter-end="{{ teamer|length  }}" data-purecounter-duration="1" class="purecounter"></span>
-              <p>Équipes</p>
+            <div class="stat" data-reveal style="--d:300ms">
+                <div class="v"><span data-purecounter-start="0" data-purecounter-end="{{ teamer|length + 6 }}" data-purecounter-duration="2" class="purecounter">0</span></div>
+                <p>Talents</p>
             </div>
-          </div><!-- End Stats Item -->
-
         </div>
+    </div>
+</section>
 
-      </div>
-
-    </section><!-- /Stats Section -->
-
-    <!-- Clients Section -->
-    <section id="clients" class="clients section">
-
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <h2>Nos Clients</h2>
-        <p>Ils nous ont fait confiance — des collaborations solides, bâties sur l’écoute, la qualité et les résultats.</p>
-      </div><!-- End Section Title -->
-
-      <div class="container">
-
-        <div class="swiper init-swiper">
-          <script type="application/json" class="swiper-config">
-            {
-              "loop": true,
-              "speed": 600,
-              "autoplay": {
-                "delay": 5000
-              },
-              "slidesPerView": "auto",
-              "pagination": {
-                "el": ".swiper-pagination",
-                "type": "bullets",
-                "clickable": true
-              },
-              "breakpoints": {
-                "320": {
-                  "slidesPerView": 2,
-                  "spaceBetween": 40
-                },
-                "480": {
-                  "slidesPerView": 3,
-                  "spaceBetween": 60
-                },
-                "640": {
-                  "slidesPerView": 4,
-                  "spaceBetween": 80
-                },
-                "992": {
-                  "slidesPerView": 6,
-                  "spaceBetween": 120
-                }
-              }
-            }
-          </script>
-
-          <div class="swiper-wrapper align-items-center">
-            {% for p in partenaire %}
-              <div class="swiper-slide">
-                <img src="{{ p.image }}" class="img-fluid" alt="">
-              </div>
-            {% endfor %}
-            <div class="swiper-slide">
-                <img src="../../static/site/assets/img/clients/client-13.png" class="img-fluid" alt="">
+<!-- ================= DOCTRINE ================= -->
+<section class="section-cm section-alt">
+    <div class="container">
+        <div class="section-head">
+            <div>
+                <span class="eyebrow" data-reveal>Nos valeurs</span>
+                <h2 class="display-lg" data-split>Quatre principes, <em>chaque</em> <em>jour.</em></h2>
             </div>
-            <div class="swiper-slide">
-                <img src="../../static/site/assets/img/clients/client-14.png" class="img-fluid" alt="">
-            </div>
-            <div class="swiper-slide">
-                <img src="../../static/site/assets/img/clients/client-15.png" class="img-fluid" alt="">
-            </div>
-            <div class="swiper-slide">
-                <img src="../../static/site/assets/img/clients/client-16.png" class="img-fluid" alt="">
-            </div>
-            <div class="swiper-slide">
-                <img src="../../static/site/assets/img/clients/client-17.png" class="img-fluid" alt="">
-            </div>
-            <div class="swiper-slide">
-                <img src="../../static/site/assets/img/clients/client-18.png" class="img-fluid" alt="">
-            </div>
-            <div class="swiper-slide">
-                <img src="../../static/site/assets/img/clients/client-1.png" class="img-fluid" alt="">
-            </div>
-            <div class="swiper-slide">
-                <img src="../../static/site/assets/img/clients/client-2.png" class="img-fluid" alt="">
-            </div>
-            <div class="swiper-slide">
-                <img src="../../static/site/assets/img/clients/client-3.png" class="img-fluid" alt="">
-            </div>
-            <div class="swiper-slide">
-                <img src="../../static/site/assets/img/clients/client-4.png" class="img-fluid" alt="">
-            </div>
-            <div class="swiper-slide">
-                <img src="../../static/site/assets/img/clients/client-5.png" class="img-fluid" alt="">
-            </div>
-            <div class="swiper-slide">
-                <img src="../../static/site/assets/img/clients/client-6.png" class="img-fluid" alt="">
-            </div>
-            <div class="swiper-slide">
-                <img src="../../static/site/assets/img/clients/client-7.png" class="img-fluid" alt="">
-            </div>
-            <div class="swiper-slide">
-                <img src="../../static/site/assets/img/clients/client-8.png" class="img-fluid" alt="">
-            </div>
-            <div class="swiper-slide">
-                <img src="../../static/site/assets/img/clients/client-9.png" class="img-fluid" alt="">
-            </div>
-            <div class="swiper-slide">
-                <img src="../../static/site/assets/img/clients/client-10.png" class="img-fluid" alt="">
-            </div>
-            <div class="swiper-slide">
-                <img src="../../static/site/assets/img/clients/client-11.png" class="img-fluid" alt="">
-            </div>
-            <div class="swiper-slide">
-                <img src="../../static/site/assets/img/clients/client-12.png" class="img-fluid" alt="">
-            </div>
-          </div>
         </div>
-
-      </div>
-
-    </section><!-- /Clients Section -->
-    
-    <!-- Skills Section -->
-    <section id="skills" class="skills section">
-
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <h2>Nos Fonctionnalités</h2>
-        <p>Des solutions concrètes, pensées pour simplifier votre quotidien, valoriser votre activité et sécuriser vos opérations.</p>
-      </div><!-- End Section Title -->
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="row skills-content skills-animation">
-
-          <div class="col-lg-6">
-
-            <div class="progress">
-              <span class="skill"><span>Fourniture EPI & Consommables Bureau</span> <i class="val">90%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div><!-- End Skills Item -->
-
-            <div class="progress">
-              <span class="skill"><span>Imprimérie</span> <i class="val">95%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div><!-- End Skills Item -->
-
-          </div>
-
-          <div class="col-lg-6">
-
-            <div class="progress">
-              <span class="skill"><span>Services IT</span> <i class="val">75%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div><!-- End Skills Item -->
-
-            <div class="progress">
-              <span class="skill"><span>Génie Civil</span> <i class="val">70%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div><!-- End Skills Item -->
-
-          </div>
-
+        <div class="doctrine">
+            <div class="doc" data-reveal><span class="ico"><i class="bi bi-lightbulb"></i></span><h3>Innover</h3><p>Des solutions technologiques modernes et efficaces.</p></div>
+            <div class="doc" data-reveal style="--d:100ms"><span class="ico"><i class="bi bi-lightning-charge"></i></span><h3>S'engager</h3><p>La satisfaction client, par un service rapide et fiable.</p></div>
+            <div class="doc" data-reveal style="--d:200ms"><span class="ico"><i class="bi bi-shield-check"></i></span><h3>Respecter</h3><p>Les normes éthiques et professionnelles.</p></div>
+            <div class="doc" data-reveal style="--d:300ms"><span class="ico"><i class="bi bi-people"></i></span><h3>Unir</h3><p>Des relations durables avec clients et partenaires.</p></div>
         </div>
+    </div>
+</section>
 
-      </div>
+<!-- ================= MAÎTRISE ================= -->
+<section class="section-cm" id="skills">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-5">
+                <span class="eyebrow" data-reveal>Maîtrise</span>
+                <h2 class="display-lg" data-split>Notre niveau <em>d'excellence.</em></h2>
+            </div>
+            <div class="col-lg-6 offset-lg-1">
+                {% for label, val in [('Imprimerie', 95), ('Fournitures EPI & bureau', 90), ('Services IT', 75), ('Génie civil', 70)] %}
+                <div class="bar-item" data-reveal style="--d:{{ loop.index0 * 100 }}ms">
+                    <div class="lbl"><span>{{ label }}</span><i>{{ val }}%</i></div>
+                    <div class="bar-track"><div class="bar-fill" data-value="{{ val }}"></div></div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
 
-    </section><!-- /Skills Section -->
+{% include 'includes/home/values_marquee.html' %}
 
-    <!-- Testimonials Section -->
-    {% if testimonials %}
-      <section id="testimonials" class="testimonials section">
+<!-- ================= CLIENTS ================= -->
+<section class="section-cm tight" id="clients">
+    <div class="container">
+        <div class="text-center mb-5"><span class="eyebrow" data-reveal>Ils nous font confiance</span></div>
+    </div>
+    {% include 'includes/home/clients_marquee.html' %}
+</section>
 
-        <!-- Section Title -->
-        <div class="container section-title" data-aos="fade-up">
-          <h2>Témoignages</h2>
-          <p>Ils nous ont fait confiance — découvrez ce qu’ils pensent de notre accompagnement.</p>
-        </div><!-- End Section Title -->
-
-        <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-          <div class="swiper init-swiper">
+<!-- ================= TÉMOIGNAGES ================= -->
+{% if testimonials %}
+<section class="section-cm section-alt testi" id="testimonials">
+    <div class="container">
+        <div class="section-head">
+            <div>
+                <span class="eyebrow" data-reveal>Témoignages</span>
+                <h2 class="display-lg" data-split>Ce qu'ils <em>en</em> <em>disent.</em></h2>
+            </div>
+        </div>
+        <div class="swiper init-swiper" data-reveal>
             <script type="application/json" class="swiper-config">
-              {
-                "loop": true,
-                "speed": 600,
-                "autoplay": {
-                  "delay": 5000
-                },
-                "slidesPerView": "auto",
-                "pagination": {
-                  "el": ".swiper-pagination",
-                  "type": "bullets",
-                  "clickable": true
+                {
+                    "loop": true,
+                    "speed": 900,
+                    "autoplay": { "delay": 5500 },
+                    "slidesPerView": 1,
+                    "spaceBetween": 20,
+                    "pagination": { "el": ".swiper-pagination", "type": "bullets", "clickable": true },
+                    "breakpoints": { "992": { "slidesPerView": 2, "spaceBetween": 24 } }
                 }
-              }
             </script>
-
             <div class="swiper-wrapper">
-
-              {% for testimonial in testimonials %}
+                {% for testimonial in testimonials %}
                 <div class="swiper-slide">
-                  <div class="testimonial-item">
-                    <img src="{{ url_for('static', filename='site/assets/img/logo.png') }}" class="testimonial-img" alt="">
-                    <h3>{{ testimonial.name }}</h3>
-                    <h4>{{ testimonial.role }}</h4>
-                    <div class="stars">
-                      {% for i in range(testimonial.stars) %}
-                        <i class="bi bi-star-fill"></i>
-                      {% endfor %}
+                    <div class="quote-card">
+                        <p class="q">{{ testimonial.content }}</p>
+                        <div class="who">
+                            <img src="{{ url_for('static', filename='site/assets/img/brand/cm-mark-color.png') }}" alt="">
+                            <div>
+                                <b>{{ testimonial.name }}</b>
+                                <small>Client ConnectMe</small>
+                            </div>
+                            <div class="stars">
+                                {% for i in range(testimonial.stars) %}<i class="bi bi-star-fill"></i>{% endfor %}
+                            </div>
+                        </div>
                     </div>
-                    <p>
-                      <i class="bi bi-quote quote-icon-left"></i>
-                      <span>{{ testimonial.content }}</span>
-                      <i class="bi bi-quote quote-icon-right"></i>
-                    </p>
-                  </div>
-                </div><!-- End testimonial item -->
-              {% endfor %}
-
+                </div>
+                {% endfor %}
             </div>
             <div class="swiper-pagination"></div>
-          </div>
-
         </div>
+    </div>
+</section>
+{% endif %}
 
-      </section><!-- /Testimonials Section -->
-    {% endif %}
-
-  </main>
-
-  <footer id="footer" class="footer dark-background">
-    {% include 'includes/home/footer_site.html' %}
-  </footer>
-
-  {% include 'includes/home/script_site.html' %}
-
-</body>
-
-</html>
+{% endblock %}

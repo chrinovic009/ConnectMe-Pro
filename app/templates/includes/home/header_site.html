@@ -1,25 +1,82 @@
-<div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
+{% set nav_items = [
+    ('home', 'home_blueprint.home', 'Accueil', ['home']),
+    ('about', 'home_blueprint.about', 'À propos', ['about']),
+    ('services', 'home_blueprint.services', 'Services', ['services', 'services_details']),
+    ('portfolio', 'home_blueprint.portfolio', 'Galerie', ['portfolio', 'portfolio_detail']),
+    ('team', 'home_blueprint.team', 'Équipe', ['team']),
+    ('blog', 'home_blueprint.blog', 'Blog', ['blog', 'blog_detail']),
+] %}
 
-    <a href="{{ url_for('home_blueprint.home') }}" class="logo d-flex align-items-center">
-        <img id="main-logo"
-            src="{{ url_for('static', filename='site/assets/img/logo.png') }}"
-            data-logo-default="{{ url_for('static', filename='site/assets/img/logo.png') }}"
-            data-logo-scrolled="{{ url_for('static', filename='site/assets/img/logo2.png') }}"
-            alt="logo"
-        >
-    </a>
+<!-- Chargement : vidéo d'intro ConnectMe -->
+<div id="cm-loader" aria-hidden="true">
+    <video muted playsinline preload="auto">
+        <source src="{{ url_for('static', filename='site/assets/video/connectme-intro.webm') }}" type="video/webm">
+        <source src="{{ url_for('static', filename='site/assets/video/connectme-intro.mp4') }}" type="video/mp4">
+    </video>
+    <button class="skip" type="button">Passer</button>
+    <span class="bar"></span>
+</div>
 
-    <nav id="navmenu" class="navmenu">
-        <ul>
-            <li><a href="{{ url_for('home_blueprint.home') }}" class="{% if page_active=='home' %}active{% endif %}">Acceuil</a></li>
-            <li><a href="{{ url_for('home_blueprint.about') }}" class="{% if page_active=='about' %}active{% endif %}">A propos</a></li>
-            <li><a href="{{ url_for('home_blueprint.services') }}" class="{% if page_active=='services' or page_active=='services_details' %}active{% endif %}">Services</a></li>
-            <li><a href="{{ url_for('home_blueprint.portfolio') }}" class="{% if page_active=='portfolio' or page_active=='portfolio_detail' %}active{% endif %}">Gallerie</a></li>
-            <li><a href="{{ url_for('home_blueprint.team') }}" class="{% if page_active=='team' %}active{% endif %}">Équipes</a></li>
-            <li><a href="{{ url_for('home_blueprint.blog') }}" class="{% if page_active=='blog' or page_active=='blog_detail' %}active{% endif %}">Blog</a></li>
-            <li><a href="{{ url_for('home_blueprint.contact') }}" class="{% if page_active=='contact' or page_active=='contact' %}active{% endif %}">Contact</a></li>
-        </ul>
-        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
-    </nav>
+<div class="scroll-progress"></div>
 
+<!-- Barre d'adresse -->
+<div class="cm-topbar">
+    <div class="container">
+        <div class="tb-row">
+            <div class="tb-info">
+                <a href="https://maps.google.com/?q=ConnectMe+Sarl+Lubumbashi" target="_blank" class="d-none d-lg-inline-flex"><i class="bi bi-geo-alt"></i> 104, avenue Adoula, Lubumbashi, RDC</a>
+                <span class="d-none d-md-inline-flex"><i class="bi bi-clock"></i> Lun – Sam · 8h00 – 17h00</span>
+                <a href="mailto:contact@connectme-pro.com"><i class="bi bi-envelope"></i> contact@connectme-pro.com</a>
+            </div>
+            <div class="tb-social">
+                <a href="https://web.facebook.com/profile.php?id=61573849191558" target="_blank" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                <a href="https://wa.me/243977252655" target="_blank" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+                <a href="https://www.linkedin.com/company/connecteme-s-a-r-l/?viewAsMember=true" target="_blank" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                <a href="https://www.instagram.com/connectme_sarl" target="_blank" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<header class="cm-header" id="header">
+    <div class="container">
+        <div class="bar">
+            <a href="{{ url_for('home_blueprint.home') }}" class="brand magnetic" aria-label="ConnectMe — Accueil">
+                <img class="logo-dark" src="{{ url_for('static', filename='site/assets/img/brand/cm-mark-white.png') }}" alt="ConnectMe">
+                <img class="logo-light" src="{{ url_for('static', filename='site/assets/img/brand/cm-mark-color.png') }}" alt="ConnectMe">
+                <span class="brand-name">Connect<b>Me</b></span>
+            </a>
+
+            <nav class="nav-cm" aria-label="Navigation principale">
+                <ul>
+                    {% for key, endpoint, label, actives in nav_items %}
+                    <li><a href="{{ url_for(endpoint) }}" class="{% if page_active in actives %}active{% endif %}">{{ label }}</a></li>
+                    {% endfor %}
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <button class="icon-btn theme-toggle" type="button" aria-label="Changer de thème">
+                    <i class="bi bi-moon-stars"></i><i class="bi bi-sun"></i>
+                </button>
+                <a href="{{ url_for('home_blueprint.contact') }}" class="btn-cm header-cta magnetic">Contact <span class="arr"><i class="bi bi-arrow-up-right"></i></span></a>
+                <button class="icon-btn burger" type="button" aria-label="Menu" aria-expanded="false">
+                    <div><span></span><span></span><span></span></div>
+                </button>
+            </div>
+        </div>
+    </div>
+</header>
+
+<div class="mobile-menu">
+    <ul>
+        {% for key, endpoint, label, actives in nav_items %}
+        <li><a href="{{ url_for(endpoint) }}">{{ label }} <small>0{{ loop.index }}</small></a></li>
+        {% endfor %}
+        <li><a href="{{ url_for('home_blueprint.contact') }}">Contact <small>07</small></a></li>
+    </ul>
+    <div class="m-foot">
+        <a class="btn-ghost" href="tel:+243977252655"><i class="bi bi-telephone"></i> +243 977 252 655</a>
+        <a class="btn-ghost" href="https://wa.me/243977252655" target="_blank"><i class="bi bi-whatsapp"></i> WhatsApp</a>
+    </div>
 </div>

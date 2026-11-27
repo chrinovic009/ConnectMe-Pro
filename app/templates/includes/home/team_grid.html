@@ -1,0 +1,42 @@
+{% set cm_team = [
+    ('aris.png', 'Aris Mwehu', 'CEO', [('bi-facebook', ''), ('bi-instagram', ''), ('bi-linkedin', '')]),
+    ('joelle.png', 'Joelle Chenge', 'Office Manager', [('bi-facebook', ''), ('bi-instagram', ''), ('bi-linkedin', '')]),
+    ('chris.png', 'Chrinovic Nyembo', 'Développeur Fullstack', [('bi-instagram', 'https://www.instagram.com/chrinovic009'), ('bi-github', 'https://github.com/chrinovic009'), ('bi-linkedin', 'https://www.linkedin.com/in/chrinovic-nyembo')]),
+    ('guy.png', 'Guy Kapend', 'Directeur technique', [('bi-facebook', ''), ('bi-instagram', ''), ('bi-linkedin', '')]),
+    ('simon.png', 'Simon Kasompe', 'Ingénieur civil', [('bi-facebook', ''), ('bi-instagram', ''), ('bi-linkedin', '')]),
+    ('gloire.png', 'Gloire Githo', 'Designer', [('bi-facebook', ''), ('bi-instagram', ''), ('bi-linkedin', '')]),
+] %}
+<div class="team-grid">
+    {% for b in teamer %}
+    <div class="member-cm" data-reveal style="--d:{{ (loop.index0 % 4) * 100 }}ms">
+        <div class="ph">
+            <span class="idx">{{ '%02d' % loop.index }}</span>
+            <img src="{{ b.image }}" alt="{{ b.name }}" loading="lazy">
+            <div class="soc">
+                <a href="{{ b.facebook }}" target="_blank" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                <a href="{{ b.insta }}" target="_blank" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                <a href="{{ b.linked }}" target="_blank" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+            </div>
+        </div>
+        <h4>{{ b.name }}</h4>
+        <span class="role">{{ b.poste }}</span>
+    </div>
+    {% endfor %}
+
+    {% set offset = teamer|length if teamer else 0 %}
+    {% for img, name, role, links in cm_team %}
+    <div class="member-cm" data-reveal style="--d:{{ ((offset + loop.index0) % 4) * 100 }}ms">
+        <div class="ph">
+            <span class="idx">{{ '%02d' % (offset + loop.index) }}</span>
+            <img src="{{ url_for('static', filename='site/assets/img/team/' ~ img) }}" alt="{{ name }}" loading="lazy">
+            <div class="soc">
+                {% for icon, href in links %}
+                <a href="{{ href or '#' }}" {% if href %}target="_blank"{% endif %} aria-label="{{ icon[3:] }}"><i class="bi {{ icon }}"></i></a>
+                {% endfor %}
+            </div>
+        </div>
+        <h4>{{ name }}</h4>
+        <span class="role">{{ role }}</span>
+    </div>
+    {% endfor %}
+</div>

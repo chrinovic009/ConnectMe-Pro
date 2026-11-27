@@ -1,52 +1,35 @@
+<div class="hero-glow a"></div>
+<div class="hero-glow b"></div>
+<canvas class="cm-dots" aria-hidden="true"></canvas>
+
 <div id="hero-carousel" class="carousel carousel-fade" data-bs-ride="carousel" data-bs-interval="5000">
 
     <div class="container position-relative">
 
-        <div class="carousel-item active">
+        {% for title, line in [
+            ('Innovation', 'Des solutions technologiques modernes et efficaces.'),
+            ('Engagement', 'Un service rapide, fiable, centré sur vous.'),
+            ('Intégrité', 'Des normes éthiques et professionnelles, sans compromis.'),
+            ('Partenariat', 'Des relations durables avec nos clients et partenaires.'),
+        ] %}
+        <div class="carousel-item {% if loop.first %}active{% endif %}">
             <div class="carousel-container">
-                <h2>Innovation</h2>
-                <p>
-                    Proposer des solutions technologiques modernes et efficaces.
-                </p>
-                <a href="#about" class="btn-get-started">Lire Plus</a>
+                <span class="hero-eyebrow"><span class="cm-word">Connect<b>Me</b></span></span>
+                <h2>{{ title }}</h2>
+                <p>{{ line }}</p>
+                <div class="hero-actions">
+                    <a href="{{ url_for('home_blueprint.services') }}" class="btn-get-started solid">Nos services <i class="bi bi-arrow-right"></i></a>
+                    <a href="{{ url_for('home_blueprint.contact') }}" class="btn-get-started">Nous contacter</a>
+                </div>
             </div>
         </div><!-- End Carousel Item -->
+        {% endfor %}
 
-        <div class="carousel-item">
-            <div class="carousel-container">
-                <h2>Engagement</h2>
-                <p>
-                    Prioriser la satisfaction client par un service rapide et fiable.
-                </p>
-                <a href="#about" class="btn-get-started">Lire Plus</a>
-            </div>
-        </div><!-- End Carousel Item -->
-
-        <div class="carousel-item">
-            <div class="carousel-container">
-                <h2>Intégrité</h2> 
-                <p>
-                    Respecter les normes éthiques et professionnelles.
-                </p>
-                <a href="#about" class="btn-get-started">Lire Plus</a>
-            </div>
-        </div><!-- End Carousel Item -->
-
-        <div class="carousel-item">
-            <div class="carousel-container">
-                <h2>Partenariat</h2> 
-                <p>
-                    Construire des relations durables avec nos clients et partenaires.
-                </p>
-                <a href="#about" class="btn-get-started">Lire Plus</a>
-            </div>
-        </div><!-- End Carousel Item -->
-
-        <a class="carousel-control-prev" href="#hero-carousel" role="button" data-bs-slide="prev">
+        <a class="carousel-control-prev" href="#hero-carousel" role="button" data-bs-slide="prev" aria-label="Précédent">
         <span class="carousel-control-prev-icon bi bi-chevron-left" aria-hidden="true"></span>
         </a>
 
-        <a class="carousel-control-next" href="#hero-carousel" role="button" data-bs-slide="next">
+        <a class="carousel-control-next" href="#hero-carousel" role="button" data-bs-slide="next" aria-label="Suivant">
         <span class="carousel-control-next-icon bi bi-chevron-right" aria-hidden="true"></span>
         </a>
 
@@ -55,3 +38,5 @@
     </div>
 
 </div>
+
+<a href="#featured-services" class="scroll-mouse" aria-label="Défiler vers le contenu"></a>

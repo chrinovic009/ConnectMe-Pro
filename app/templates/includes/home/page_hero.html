@@ -1,0 +1,17 @@
+{# Variables : hero_crumb, hero_title (HTML autorisé), hero_lead, hero_parent ((endpoint, label) ou None), hero_img (fichier dans site/assets/img, optionnel) #}
+<section class="page-hero">
+    {% if hero_img %}<div class="ph-img"><img src="{{ url_for('static', filename='site/assets/img/' ~ hero_img) }}" alt=""></div>{% endif %}
+    <div class="glow blue"></div>
+    <div class="glow red"></div>
+    <div class="grid-lines"></div>
+    <canvas class="cm-network" data-density=".55"></canvas>
+    <div class="container">
+        <ol class="crumbs" data-reveal>
+            <li><a href="{{ url_for('home_blueprint.home') }}">Accueil</a></li>
+            {% if hero_parent %}<li><a href="{{ url_for(hero_parent[0]) }}">{{ hero_parent[1] }}</a></li>{% endif %}
+            <li class="current">{{ hero_crumb }}</li>
+        </ol>
+        <h1 data-split>{{ hero_title|safe }}</h1>
+        {% if hero_lead %}<p class="lead-cm" data-reveal style="--d:250ms">{{ hero_lead }}</p>{% endif %}
+    </div>
+</section>

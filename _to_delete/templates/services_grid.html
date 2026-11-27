@@ -1,0 +1,19 @@
+{% set cm_services = [
+    ('provision', 'bi-bag-check', 'Fournitures', 'EPI et consommables de bureau, fiables et livrés vite.'),
+    ('sale', 'bi-palette2', 'Imprimerie', 'Impression, broderie et visuels qui subliment votre image.'),
+    ('maintenance', 'bi-cpu', 'Services IT', 'Plateformes web, réseaux et IA au service de vos opérations.'),
+    ('financial', 'bi-buildings', 'Génie civil', 'Bâtiments, ouvrages hydrauliques et finitions durables.'),
+] %}
+<div class="services-grid">
+    {% for key, icon, title, line in cm_services %}
+    <a href="{{ url_for('home_blueprint.services_details', service=key) }}" class="svc" data-reveal style="--d:{{ loop.index0 * 110 }}ms">
+        <div class="top">
+            <span class="n">0{{ loop.index }}</span>
+            <span class="ico"><i class="bi {{ icon }}"></i></span>
+        </div>
+        <h3>{{ title }}</h3>
+        <p>{{ line }}</p>
+        <span class="go">Découvrir <i class="bi bi-arrow-right"></i></span>
+    </a>
+    {% endfor %}
+</div>

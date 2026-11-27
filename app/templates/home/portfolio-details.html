@@ -1,124 +1,62 @@
-<!DOCTYPE html>
-<html lang="en">
+{% extends 'includes/home/layout.html' %}
 
-<head>
-  {% include 'includes/home/head_site.html' %}
-</head>
+{% block body_class %}portfolio-details-page{% endblock %}
 
-<body class="portfolio-details-page">
+{% block content %}
 
-  <!-- Topbar -->
-  <div class="topbar bg-light py-2 border-bottom fixed-top">
-    {% include 'includes/home/info.html' %}
-  </div>
+{% set hero_crumb = 'Détails' %}
+{% set hero_title = 'Chaque image, <em>une</em> <em>histoire.</em>' %}
+{% set hero_lead = "Entre savoir-faire, passion et engagement sur le terrain." %}
+{% set hero_parent = ('home_blueprint.portfolio', 'Galerie') %}
+{% set hero_img = 'bati.jpg' %}
+{% include 'includes/home/page_hero.html' %}
 
-  <header id="header" class="header d-flex align-items-center fixed-top">
-    {% include 'includes/home/header_site.html' %}
-  </header>
-
-  <main class="main">
-
-    <!-- Page Title -->
-    <div class="page-title dark-background">
-      <div class="container position-relative">
-        <h1>Details Gallerie</h1>
-        <p>Chaque image révèle un instant de notre parcours — entre savoir-faire, passion et engagement sur le terrain.</p>
-        <nav class="breadcrumbs">
-          <ol>
-            <li><a href="{{ url_for('home_blueprint.home') }}">Acceuil</a></li>
-            <li class="current">Details Gallerie</li>
-          </ol>
-        </nav>
-      </div>
-    </div><!-- End Page Title -->
-
-    <!-- Portfolio Details Section -->
-    <section id="portfolio-details" class="portfolio-details section">
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="row gy-4">
-
-          <div class="col-lg-8">
-            <div class="portfolio-details-slider swiper init-swiper">
-
-              <script type="application/json" class="swiper-config">
-                {
-                  "loop": true,
-                  "speed": 600,
-                  "autoplay": {
-                    "delay": 5000
-                  },
-                  "slidesPerView": "auto",
-                  "pagination": {
-                    "el": ".swiper-pagination",
-                    "type": "bullets",
-                    "clickable": true
-                  }
-                }
-              </script>
-
-              {% if projets %}
-                <div class="swiper-wrapper align-items-center">
-                  {% for b in gallerie %}
-                    <div class="swiper-slide">
-                      <img src="{{ b.image }}" alt="">
+<section class="section-cm" id="portfolio-details">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-8" data-reveal>
+                {% if gallerie %}
+                <div class="detail-slider swiper init-swiper">
+                    <script type="application/json" class="swiper-config">
+                        {
+                            "loop": true,
+                            "speed": 900,
+                            "autoplay": { "delay": 5000 },
+                            "slidesPerView": 1,
+                            "pagination": { "el": ".swiper-pagination", "type": "bullets", "clickable": true }
+                        }
+                    </script>
+                    <div class="swiper-wrapper align-items-center">
+                        {% for b in gallerie %}
+                        <div class="swiper-slide"><img src="{{ b.image }}" alt="{{ b.title }}"></div>
+                        {% endfor %}
                     </div>
-                  {% endfor %}
+                    <div class="swiper-pagination"></div>
                 </div>
-              {% else %}
-                <div class="swiper-wrapper align-items-center">
-                  {% for b in gallerie %}
-                    <div class="swiper-slide">
-                      <img src="{{ b.image }}" alt="">
-                    </div>
-                  {% endfor %}
-                </div>
-              {% endif %}
-              <div class="swiper-pagination"></div>
+                {% else %}
+                <div class="empty-state"><i class="bi bi-images"></i> Aucune image pour le moment.</div>
+                {% endif %}
             </div>
-          </div>
 
-          {% if projet %}
             <div class="col-lg-4">
-              <div class="portfolio-info" data-aos="fade-up" data-aos-delay="200">
-                <h3>Projets en Cours</h3>
-                <ul>
-                  <li><strong>Catégorie</strong>: {{ projet.category }} </li>
-                  <li><strong>Client</strong>: {{ projet.client }}</li>
-                  <li><strong>Date du projet</strong>: {{ projet.created_at | humanize_date }}</li>
-                  <li><strong>URL du projet</strong>: <a href="{{ projet.url }}" target="_blank">{{ projet.url }}</a></li>
-                </ul>
-              </div>
-              <div class="portfolio-description" data-aos="fade-up" data-aos-delay="300">
-                <h2>{{ projet.name }}</h2>
-                <p>
-                  {{ projet.details }}
-                </p>
-              </div>
+                {% if projet %}
+                <div data-reveal style="--d:150ms">
+                    <span class="eyebrow"><span class="dot"></span> Projet en cours</span>
+                    <h2 class="display-md mb-4">{{ projet.name }}</h2>
+                    <p class="mb-4">{{ projet.details }}</p>
+                    <ul class="meta-list">
+                        <li><strong>Catégorie</strong> <span>{{ projet.category }}</span></li>
+                        <li><strong>Client</strong> <span>{{ projet.client }}</span></li>
+                        <li><strong>Date</strong> <span>{{ projet.created_at | humanize_date }}</span></li>
+                        <li><strong>Lien</strong> <a href="{{ projet.url }}" target="_blank">{{ projet.url }}</a></li>
+                    </ul>
+                </div>
+                {% else %}
+                <div class="empty-state" data-reveal><i class="bi bi-kanban"></i> Aucun projet pour le moment.</div>
+                {% endif %}
             </div>
-          {% else %}
-            <div class="row justify-content-center text-center">
-              <div class="col-12">
-                <article>Aucun projet pour le moment</article>
-              </div>
-            </div>
-          {% endif %}
-
         </div>
+    </div>
+</section>
 
-      </div>
-
-    </section><!-- /Portfolio Details Section -->
-
-  </main>
-
-  <footer id="footer" class="footer dark-background">
-    {% include 'includes/home/footer_site.html' %}
-  </footer>
-
-  {% include 'includes/home/script_site.html' %}
-
-</body>
-
-</html>
+{% endblock %}
